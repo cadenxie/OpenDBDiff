@@ -1024,7 +1024,7 @@ namespace OpenDBDiff.SqlServer.Ui
             // 
             this.DeleteNameFilterButton.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Right)));
             this.DeleteNameFilterButton.ForeColor = System.Drawing.SystemColors.ControlText;
-            this.DeleteNameFilterButton.Location = new System.Drawing.Point(464, 387);
+            this.DeleteNameFilterButton.Location = new System.Drawing.Point(464, 370);
             this.DeleteNameFilterButton.Name = "DeleteNameFilterButton";
             this.DeleteNameFilterButton.Size = new System.Drawing.Size(58, 23);
             this.DeleteNameFilterButton.TabIndex = 6;
@@ -1036,7 +1036,7 @@ namespace OpenDBDiff.SqlServer.Ui
             // 
             this.btnAdd.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Right)));
             this.btnAdd.ForeColor = System.Drawing.SystemColors.ControlText;
-            this.btnAdd.Location = new System.Drawing.Point(336, 387);
+            this.btnAdd.Location = new System.Drawing.Point(336, 370);
             this.btnAdd.Name = "btnAdd";
             this.btnAdd.Size = new System.Drawing.Size(58, 23);
             this.btnAdd.TabIndex = 3;
@@ -1052,7 +1052,7 @@ namespace OpenDBDiff.SqlServer.Ui
             this.gradientPanel10.Controls.Add(this.lstFilters);
             this.gradientPanel10.Location = new System.Drawing.Point(6, 33);
             this.gradientPanel10.Name = "gradientPanel10";
-            this.gradientPanel10.Size = new System.Drawing.Size(524, 348);
+            this.gradientPanel10.Size = new System.Drawing.Size(524, 332);
             this.gradientPanel10.TabIndex = 5;
             // 
             // lstFilters
@@ -1096,7 +1096,7 @@ namespace OpenDBDiff.SqlServer.Ui
             // 
             this.btnApply.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Right)));
             this.btnApply.ForeColor = System.Drawing.SystemColors.ControlText;
-            this.btnApply.Location = new System.Drawing.Point(400, 387);
+            this.btnApply.Location = new System.Drawing.Point(400, 370);
             this.btnApply.Name = "btnApply";
             this.btnApply.Size = new System.Drawing.Size(58, 23);
             this.btnApply.TabIndex = 2;
