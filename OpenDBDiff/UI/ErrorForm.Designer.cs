@@ -58,7 +58,7 @@
             this.FindIssueButton.Name = "btnFindIssue";
             this.FindIssueButton.Size = new System.Drawing.Size(131, 23);
             this.FindIssueButton.TabIndex = 2;
-            this.FindIssueButton.Text = "Search for error on web";
+            this.FindIssueButton.Text = "在网络上搜索该错误";
             this.FindIssueButton.UseVisualStyleBackColor = true;
             this.FindIssueButton.Click += new System.EventHandler(this.btnFindIssue_Click);
             //
@@ -70,7 +70,7 @@
             this.CloseButton.Name = "btnClose";
             this.CloseButton.Size = new System.Drawing.Size(75, 23);
             this.CloseButton.TabIndex = 1;
-            this.CloseButton.Text = "Close";
+            this.CloseButton.Text = "关闭";
             this.CloseButton.UseVisualStyleBackColor = true;
             this.CloseButton.Click += new System.EventHandler(this.btnClose_Click);
             //
@@ -81,7 +81,7 @@
             this.CopyButton.Name = "btnCopy";
             this.CopyButton.Size = new System.Drawing.Size(75, 23);
             this.CopyButton.TabIndex = 0;
-            this.CopyButton.Text = "Copy error";
+            this.CopyButton.Text = "复制错误";
             this.CopyButton.UseVisualStyleBackColor = true;
             this.CopyButton.Click += new System.EventHandler(this.btnCopy_Click);
             //
@@ -92,7 +92,7 @@
             this.ErrorLabel.Name = "lblError";
             this.ErrorLabel.Size = new System.Drawing.Size(254, 13);
             this.ErrorLabel.TabIndex = 1;
-            this.ErrorLabel.Text = "An unexpected error has occured during processing:";
+            this.ErrorLabel.Text = "处理过程中发生意外错误：";
             //
             // ErrorInformationTextBox
             //
@@ -115,7 +115,7 @@
             this.ReportIssueButton.Name = "ReportIssueButton";
             this.ReportIssueButton.Size = new System.Drawing.Size(105, 23);
             this.ReportIssueButton.TabIndex = 3;
-            this.ReportIssueButton.Text = "Report issue";
+            this.ReportIssueButton.Text = "报告问题";
             this.ReportIssueButton.UseVisualStyleBackColor = true;
             this.ReportIssueButton.Click += new System.EventHandler(this.ReportIssueButton_Click);
             //
@@ -133,7 +133,7 @@
             this.Icon = ((System.Drawing.Icon)(resources.GetObject("$this.Icon")));
             this.Name = "ErrorForm";
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterParent;
-            this.Text = "Error information";
+            this.Text = "错误信息";
             this.Load += new System.EventHandler(this.ErrorForm_Load);
             this.ErrorPanel.ResumeLayout(false);
             this.ResumeLayout(false);

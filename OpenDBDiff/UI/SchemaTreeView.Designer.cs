@@ -83,11 +83,11 @@ namespace OpenDBDiff.UI
             this.chkOld.AutoSize = true;
             this.chkOld.Checked = true;
             this.chkOld.CheckState = System.Windows.Forms.CheckState.Checked;
-            this.chkOld.Location = new System.Drawing.Point(141, 27);
+            this.chkOld.Location = new System.Drawing.Point(105, 27);
             this.chkOld.Name = "chkOld";
             this.chkOld.Size = new System.Drawing.Size(117, 17);
             this.chkOld.TabIndex = 1;
-            this.chkOld.Text = "Show missing items";
+            this.chkOld.Text = "显示缺失项";
             this.chkOld.UseVisualStyleBackColor = true;
             this.chkOld.CheckedChanged += new System.EventHandler(this.FilterCheckbox_CheckedChanged);
             //
@@ -100,7 +100,7 @@ namespace OpenDBDiff.UI
             this.chkNew.Name = "chkNew";
             this.chkNew.Size = new System.Drawing.Size(103, 17);
             this.chkNew.TabIndex = 2;
-            this.chkNew.Text = "Show new items";
+            this.chkNew.Text = "显示新增项";
             this.chkNew.UseVisualStyleBackColor = true;
             this.chkNew.CheckedChanged += new System.EventHandler(this.FilterCheckbox_CheckedChanged);
             //
@@ -109,11 +109,11 @@ namespace OpenDBDiff.UI
             this.chkDifferent.AutoSize = true;
             this.chkDifferent.Checked = true;
             this.chkDifferent.CheckState = System.Windows.Forms.CheckState.Checked;
-            this.chkDifferent.Location = new System.Drawing.Point(141, 4);
+            this.chkDifferent.Location = new System.Drawing.Point(105, 4);
             this.chkDifferent.Name = "chkDifferent";
             this.chkDifferent.Size = new System.Drawing.Size(125, 17);
             this.chkDifferent.TabIndex = 3;
-            this.chkDifferent.Text = "Show changed items";
+            this.chkDifferent.Text = "显示变更项";
             this.chkDifferent.UseVisualStyleBackColor = true;
             this.chkDifferent.CheckedChanged += new System.EventHandler(this.FilterCheckbox_CheckedChanged);
             //
@@ -126,7 +126,7 @@ namespace OpenDBDiff.UI
             this.chkShowUnchangedItems.Name = "chkShowUnchangedItems";
             this.chkShowUnchangedItems.Size = new System.Drawing.Size(137, 17);
             this.chkShowUnchangedItems.TabIndex = 4;
-            this.chkShowUnchangedItems.Text = "Show unchanged items";
+            this.chkShowUnchangedItems.Text = "显示未变更项";
             this.chkShowUnchangedItems.UseVisualStyleBackColor = true;
             this.chkShowUnchangedItems.CheckedChanged += new System.EventHandler(this.FilterCheckbox_CheckedChanged);
             //

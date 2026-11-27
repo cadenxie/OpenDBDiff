@@ -46,16 +46,16 @@ namespace OpenDBDiff.SqlServer.Schema.Model
 
         public Table OriginalTable { get; set; }
 
-        [SchemaNode("Constraints")]
+        [SchemaNode("约束")]
         public SchemaList<Constraint, Table> Constraints { get; private set; }
 
-        [SchemaNode("Indexes", "Index")]
+        [SchemaNode("索引", "Index")]
         public SchemaList<Index, Table> Indexes { get; private set; }
 
-        [SchemaNode("CLR Triggers")]
+        [SchemaNode("CLR 触发器")]
         public SchemaList<CLRTrigger, Table> CLRTriggers { get; private set; }
 
-        [SchemaNode("Triggers")]
+        [SchemaNode("触发器")]
         public SchemaList<Trigger, Table> Triggers { get; private set; }
 
         public SchemaList<FullTextIndex, Table> FullTextIndex { get; private set; }
@@ -144,7 +144,7 @@ namespace OpenDBDiff.SqlServer.Schema.Model
         /// <summary>
         /// Coleccion de campos de la tabla.
         /// </summary>
-        [SchemaNode("Columns", "Column")]
+        [SchemaNode("列", "Column")]
         public Columns<Table> Columns { get; set; }
 
         #endregion ITable<Table> Members

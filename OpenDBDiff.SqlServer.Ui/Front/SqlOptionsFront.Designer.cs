@@ -173,7 +173,7 @@ namespace OpenDBDiff.SqlServer.Ui
             this.chkFullTextPath.Name = "chkFullTextPath";
             this.chkFullTextPath.Size = new System.Drawing.Size(85, 17);
             this.chkFullTextPath.TabIndex = 36;
-            this.chkFullTextPath.Text = "Include path";
+            this.chkFullTextPath.Text = "包含路径";
             this.chkFullTextPath.UseVisualStyleBackColor = true;
             // 
             // chkIndexFilter
@@ -186,7 +186,7 @@ namespace OpenDBDiff.SqlServer.Ui
             this.chkIndexFilter.Name = "chkIndexFilter";
             this.chkIndexFilter.Size = new System.Drawing.Size(90, 17);
             this.chkIndexFilter.TabIndex = 9;
-            this.chkIndexFilter.Text = "Filter columns";
+            this.chkIndexFilter.Text = "筛选列";
             this.chkIndexFilter.UseVisualStyleBackColor = true;
             // 
             // chkConstraintsCheck
@@ -199,7 +199,7 @@ namespace OpenDBDiff.SqlServer.Ui
             this.chkConstraintsCheck.Name = "chkConstraintsCheck";
             this.chkConstraintsCheck.Size = new System.Drawing.Size(57, 17);
             this.chkConstraintsCheck.TabIndex = 14;
-            this.chkConstraintsCheck.Text = "Check";
+            this.chkConstraintsCheck.Text = "检查约束";
             this.chkConstraintsCheck.UseVisualStyleBackColor = true;
             // 
             // chkConstraintsUK
@@ -212,7 +212,7 @@ namespace OpenDBDiff.SqlServer.Ui
             this.chkConstraintsUK.Name = "chkConstraintsUK";
             this.chkConstraintsUK.Size = new System.Drawing.Size(80, 17);
             this.chkConstraintsUK.TabIndex = 13;
-            this.chkConstraintsUK.Text = "Unique key";
+            this.chkConstraintsUK.Text = "唯一键";
             this.chkConstraintsUK.UseVisualStyleBackColor = true;
             // 
             // chkConstraintsFK
@@ -225,7 +225,7 @@ namespace OpenDBDiff.SqlServer.Ui
             this.chkConstraintsFK.Name = "chkConstraintsFK";
             this.chkConstraintsFK.Size = new System.Drawing.Size(81, 17);
             this.chkConstraintsFK.TabIndex = 12;
-            this.chkConstraintsFK.Text = "Foreign key";
+            this.chkConstraintsFK.Text = "外键";
             this.chkConstraintsFK.UseVisualStyleBackColor = true;
             // 
             // chkConstraintsPK
@@ -238,7 +238,7 @@ namespace OpenDBDiff.SqlServer.Ui
             this.chkConstraintsPK.Name = "chkConstraintsPK";
             this.chkConstraintsPK.Size = new System.Drawing.Size(80, 17);
             this.chkConstraintsPK.TabIndex = 11;
-            this.chkConstraintsPK.Text = "Primary key";
+            this.chkConstraintsPK.Text = "主键";
             this.chkConstraintsPK.UseVisualStyleBackColor = true;
             // 
             // checkBox5
@@ -251,7 +251,7 @@ namespace OpenDBDiff.SqlServer.Ui
             this.checkBox5.Name = "checkBox5";
             this.checkBox5.Size = new System.Drawing.Size(109, 17);
             this.checkBox5.TabIndex = 27;
-            this.checkBox5.Text = "Partition schemas";
+            this.checkBox5.Text = "分区方案";
             this.checkBox5.UseVisualStyleBackColor = true;
             // 
             // checkPartitionFunction
@@ -264,7 +264,7 @@ namespace OpenDBDiff.SqlServer.Ui
             this.checkPartitionFunction.Name = "checkPartitionFunction";
             this.checkPartitionFunction.Size = new System.Drawing.Size(110, 17);
             this.checkPartitionFunction.TabIndex = 26;
-            this.checkPartitionFunction.Text = "Partition functions";
+            this.checkPartitionFunction.Text = "分区函数";
             this.checkPartitionFunction.UseVisualStyleBackColor = true;
             // 
             // checkBox4
@@ -277,7 +277,7 @@ namespace OpenDBDiff.SqlServer.Ui
             this.checkBox4.Name = "checkBox4";
             this.checkBox4.Size = new System.Drawing.Size(103, 17);
             this.checkBox4.TabIndex = 35;
-            this.checkBox4.Text = "CLR aggregates";
+            this.checkBox4.Text = "CLR 聚合";
             this.checkBox4.UseVisualStyleBackColor = true;
             // 
             // chkCompCLRUDT
@@ -290,7 +290,7 @@ namespace OpenDBDiff.SqlServer.Ui
             this.chkCompCLRUDT.Name = "chkCompCLRUDT";
             this.chkCompCLRUDT.Size = new System.Drawing.Size(122, 17);
             this.chkCompCLRUDT.TabIndex = 34;
-            this.chkCompCLRUDT.Text = "CLR user data types";
+            this.chkCompCLRUDT.Text = "CLR 用户数据类型";
             this.chkCompCLRUDT.UseVisualStyleBackColor = true;
             // 
             // chkCompCLRFunctions
@@ -303,7 +303,7 @@ namespace OpenDBDiff.SqlServer.Ui
             this.chkCompCLRFunctions.Name = "chkCompCLRFunctions";
             this.chkCompCLRFunctions.Size = new System.Drawing.Size(93, 17);
             this.chkCompCLRFunctions.TabIndex = 33;
-            this.chkCompCLRFunctions.Text = "CLR functions";
+            this.chkCompCLRFunctions.Text = "CLR 函数";
             this.chkCompCLRFunctions.UseVisualStyleBackColor = true;
             // 
             // chkCompCLRTrigger
@@ -316,7 +316,7 @@ namespace OpenDBDiff.SqlServer.Ui
             this.chkCompCLRTrigger.Name = "chkCompCLRTrigger";
             this.chkCompCLRTrigger.Size = new System.Drawing.Size(84, 17);
             this.chkCompCLRTrigger.TabIndex = 32;
-            this.chkCompCLRTrigger.Text = "CLR triggers";
+            this.chkCompCLRTrigger.Text = "CLR 触发器";
             this.chkCompCLRTrigger.UseVisualStyleBackColor = true;
             // 
             // chkCompCLRStore
@@ -329,7 +329,7 @@ namespace OpenDBDiff.SqlServer.Ui
             this.chkCompCLRStore.Name = "chkCompCLRStore";
             this.chkCompCLRStore.Size = new System.Drawing.Size(135, 17);
             this.chkCompCLRStore.TabIndex = 31;
-            this.chkCompCLRStore.Text = "CLR stored procedures";
+            this.chkCompCLRStore.Text = "CLR 存储过程";
             this.chkCompCLRStore.UseVisualStyleBackColor = true;
             // 
             // chkIndexRowLock
@@ -342,7 +342,7 @@ namespace OpenDBDiff.SqlServer.Ui
             this.chkIndexRowLock.Name = "chkIndexRowLock";
             this.chkIndexRowLock.Size = new System.Drawing.Size(76, 17);
             this.chkIndexRowLock.TabIndex = 6;
-            this.chkIndexRowLock.Text = "Row locks";
+            this.chkIndexRowLock.Text = "行锁";
             this.chkIndexRowLock.UseVisualStyleBackColor = true;
             // 
             // chkFullText
@@ -355,7 +355,7 @@ namespace OpenDBDiff.SqlServer.Ui
             this.chkFullText.Name = "chkFullText";
             this.chkFullText.Size = new System.Drawing.Size(62, 17);
             this.chkFullText.TabIndex = 29;
-            this.chkFullText.Text = "Full text";
+            this.chkFullText.Text = "全文";
             this.chkFullText.UseVisualStyleBackColor = true;
             this.chkFullText.CheckedChanged += new System.EventHandler(this.chkFullText_CheckedChanged);
             // 
@@ -369,7 +369,7 @@ namespace OpenDBDiff.SqlServer.Ui
             this.chkCompRules.Name = "chkCompRules";
             this.chkCompRules.Size = new System.Drawing.Size(53, 17);
             this.chkCompRules.TabIndex = 22;
-            this.chkCompRules.Text = "Rules";
+            this.chkCompRules.Text = "规则";
             this.chkCompRules.UseVisualStyleBackColor = true;
             // 
             // chkCompRoles
@@ -382,7 +382,7 @@ namespace OpenDBDiff.SqlServer.Ui
             this.chkCompRoles.Name = "chkCompRoles";
             this.chkCompRoles.Size = new System.Drawing.Size(53, 17);
             this.chkCompRoles.TabIndex = 28;
-            this.chkCompRoles.Text = "Roles";
+            this.chkCompRoles.Text = "角色";
             this.chkCompRoles.UseVisualStyleBackColor = true;
             // 
             // chkCompUsers
@@ -395,7 +395,7 @@ namespace OpenDBDiff.SqlServer.Ui
             this.chkCompUsers.Name = "chkCompUsers";
             this.chkCompUsers.Size = new System.Drawing.Size(53, 17);
             this.chkCompUsers.TabIndex = 23;
-            this.chkCompUsers.Text = "Users";
+            this.chkCompUsers.Text = "用户";
             this.chkCompUsers.UseVisualStyleBackColor = true;
             // 
             // chkIndexIncludeColumns
@@ -408,7 +408,7 @@ namespace OpenDBDiff.SqlServer.Ui
             this.chkIndexIncludeColumns.Name = "chkIndexIncludeColumns";
             this.chkIndexIncludeColumns.Size = new System.Drawing.Size(103, 17);
             this.chkIndexIncludeColumns.TabIndex = 8;
-            this.chkIndexIncludeColumns.Text = "Include columns";
+            this.chkIndexIncludeColumns.Text = "包含列";
             this.chkIndexIncludeColumns.UseVisualStyleBackColor = true;
             // 
             // chkCompTriggersDDL
@@ -421,7 +421,7 @@ namespace OpenDBDiff.SqlServer.Ui
             this.chkCompTriggersDDL.Name = "chkCompTriggersDDL";
             this.chkCompTriggersDDL.Size = new System.Drawing.Size(85, 17);
             this.chkCompTriggersDDL.TabIndex = 19;
-            this.chkCompTriggersDDL.Text = "DDL triggers";
+            this.chkCompTriggersDDL.Text = "DDL 触发器";
             this.chkCompTriggersDDL.UseVisualStyleBackColor = true;
             // 
             // chkIndexFillFactor
@@ -434,7 +434,7 @@ namespace OpenDBDiff.SqlServer.Ui
             this.chkIndexFillFactor.Name = "chkIndexFillFactor";
             this.chkIndexFillFactor.Size = new System.Drawing.Size(68, 17);
             this.chkIndexFillFactor.TabIndex = 7;
-            this.chkIndexFillFactor.Text = "Fill factor";
+            this.chkIndexFillFactor.Text = "填充因子";
             this.chkIndexFillFactor.UseVisualStyleBackColor = true;
             // 
             // chkTablesColumnOrder
@@ -447,7 +447,7 @@ namespace OpenDBDiff.SqlServer.Ui
             this.chkTablesColumnOrder.Name = "chkTablesColumnOrder";
             this.chkTablesColumnOrder.Size = new System.Drawing.Size(88, 17);
             this.chkTablesColumnOrder.TabIndex = 3;
-            this.chkTablesColumnOrder.Text = "Column order";
+            this.chkTablesColumnOrder.Text = "列顺序";
             this.chkTablesColumnOrder.UseVisualStyleBackColor = true;
             // 
             // chkCompAssemblys
@@ -461,7 +461,7 @@ namespace OpenDBDiff.SqlServer.Ui
             this.chkCompAssemblys.Name = "chkCompAssemblys";
             this.chkCompAssemblys.Size = new System.Drawing.Size(88, 17);
             this.chkCompAssemblys.TabIndex = 30;
-            this.chkCompAssemblys.Text = "Assemblies";
+            this.chkCompAssemblys.Text = "程序集";
             this.chkCompAssemblys.UseVisualStyleBackColor = true;
             this.chkCompAssemblys.CheckedChanged += new System.EventHandler(this.chkCompAssemblys_CheckedChanged);
             // 
@@ -475,7 +475,7 @@ namespace OpenDBDiff.SqlServer.Ui
             this.chkFileGroups.Name = "chkFileGroups";
             this.chkFileGroups.Size = new System.Drawing.Size(77, 17);
             this.chkFileGroups.TabIndex = 25;
-            this.chkFileGroups.Text = "File groups";
+            this.chkFileGroups.Text = "文件组";
             this.chkFileGroups.UseVisualStyleBackColor = true;
             // 
             // chkTablesColumnIdentity
@@ -488,7 +488,7 @@ namespace OpenDBDiff.SqlServer.Ui
             this.chkTablesColumnIdentity.Name = "chkTablesColumnIdentity";
             this.chkTablesColumnIdentity.Size = new System.Drawing.Size(97, 17);
             this.chkTablesColumnIdentity.TabIndex = 2;
-            this.chkTablesColumnIdentity.Text = "Identity options";
+            this.chkTablesColumnIdentity.Text = "标识选项";
             this.chkTablesColumnIdentity.UseVisualStyleBackColor = true;
             // 
             // chkTablesColumnCollation
@@ -501,7 +501,7 @@ namespace OpenDBDiff.SqlServer.Ui
             this.chkTablesColumnCollation.Name = "chkTablesColumnCollation";
             this.chkTablesColumnCollation.Size = new System.Drawing.Size(103, 17);
             this.chkTablesColumnCollation.TabIndex = 1;
-            this.chkTablesColumnCollation.Text = "Column collation";
+            this.chkTablesColumnCollation.Text = "列排序规则";
             this.chkTablesColumnCollation.UseVisualStyleBackColor = true;
             // 
             // chkConstraints
@@ -515,7 +515,7 @@ namespace OpenDBDiff.SqlServer.Ui
             this.chkConstraints.Name = "chkConstraints";
             this.chkConstraints.Size = new System.Drawing.Size(89, 17);
             this.chkConstraints.TabIndex = 10;
-            this.chkConstraints.Text = "Constraints";
+            this.chkConstraints.Text = "约束";
             this.chkConstraints.UseVisualStyleBackColor = true;
             this.chkConstraints.CheckedChanged += new System.EventHandler(this.chkConstraints_CheckedChanged);
             // 
@@ -529,7 +529,7 @@ namespace OpenDBDiff.SqlServer.Ui
             this.chkCompSchemas.Name = "chkCompSchemas";
             this.chkCompSchemas.Size = new System.Drawing.Size(70, 17);
             this.chkCompSchemas.TabIndex = 24;
-            this.chkCompSchemas.Text = "Schemas";
+            this.chkCompSchemas.Text = "架构";
             this.chkCompSchemas.UseVisualStyleBackColor = true;
             // 
             // chkCompUDT
@@ -542,7 +542,7 @@ namespace OpenDBDiff.SqlServer.Ui
             this.chkCompUDT.Name = "chkCompUDT";
             this.chkCompUDT.Size = new System.Drawing.Size(100, 17);
             this.chkCompUDT.TabIndex = 20;
-            this.chkCompUDT.Text = "User data types";
+            this.chkCompUDT.Text = "用户数据类型";
             this.chkCompUDT.UseVisualStyleBackColor = true;
             // 
             // chkIndex
@@ -556,7 +556,7 @@ namespace OpenDBDiff.SqlServer.Ui
             this.chkIndex.Name = "chkIndex";
             this.chkIndex.Size = new System.Drawing.Size(70, 17);
             this.chkIndex.TabIndex = 5;
-            this.chkIndex.Text = "Indexes";
+            this.chkIndex.Text = "索引";
             this.chkIndex.UseVisualStyleBackColor = true;
             this.chkIndex.CheckedChanged += new System.EventHandler(this.chkCompIndices_CheckedChanged);
             // 
@@ -570,7 +570,7 @@ namespace OpenDBDiff.SqlServer.Ui
             this.chkTableOption.Name = "chkTableOption";
             this.chkTableOption.Size = new System.Drawing.Size(90, 17);
             this.chkTableOption.TabIndex = 4;
-            this.chkTableOption.Text = "Table options";
+            this.chkTableOption.Text = "表选项";
             this.chkTableOption.UseVisualStyleBackColor = true;
             // 
             // chkCompXMLSchemas
@@ -583,7 +583,7 @@ namespace OpenDBDiff.SqlServer.Ui
             this.chkCompXMLSchemas.Name = "chkCompXMLSchemas";
             this.chkCompXMLSchemas.Size = new System.Drawing.Size(93, 17);
             this.chkCompXMLSchemas.TabIndex = 21;
-            this.chkCompXMLSchemas.Text = "XML schemas";
+            this.chkCompXMLSchemas.Text = "XML 架构";
             this.chkCompXMLSchemas.UseVisualStyleBackColor = true;
             // 
             // chkCompFunciones
@@ -596,7 +596,7 @@ namespace OpenDBDiff.SqlServer.Ui
             this.chkCompFunciones.Name = "chkCompFunciones";
             this.chkCompFunciones.Size = new System.Drawing.Size(72, 17);
             this.chkCompFunciones.TabIndex = 15;
-            this.chkCompFunciones.Text = "Functions";
+            this.chkCompFunciones.Text = "函数";
             this.chkCompFunciones.UseVisualStyleBackColor = true;
             // 
             // chkCompStoredProcedure
@@ -609,7 +609,7 @@ namespace OpenDBDiff.SqlServer.Ui
             this.chkCompStoredProcedure.Name = "chkCompStoredProcedure";
             this.chkCompStoredProcedure.Size = new System.Drawing.Size(113, 17);
             this.chkCompStoredProcedure.TabIndex = 16;
-            this.chkCompStoredProcedure.Text = "Stored procedures";
+            this.chkCompStoredProcedure.Text = "存储过程";
             this.chkCompStoredProcedure.UseVisualStyleBackColor = true;
             // 
             // chkTables
@@ -623,7 +623,7 @@ namespace OpenDBDiff.SqlServer.Ui
             this.chkTables.Name = "chkTables";
             this.chkTables.Size = new System.Drawing.Size(64, 17);
             this.chkTables.TabIndex = 0;
-            this.chkTables.Text = "Tables";
+            this.chkTables.Text = "表";
             this.chkTables.UseVisualStyleBackColor = true;
             this.chkTables.CheckedChanged += new System.EventHandler(this.chkCompTablas_CheckedChanged);
             // 
@@ -637,7 +637,7 @@ namespace OpenDBDiff.SqlServer.Ui
             this.chkCompTriggers.Name = "chkCompTriggers";
             this.chkCompTriggers.Size = new System.Drawing.Size(64, 17);
             this.chkCompTriggers.TabIndex = 18;
-            this.chkCompTriggers.Text = "Triggers";
+            this.chkCompTriggers.Text = "触发器";
             this.chkCompTriggers.UseVisualStyleBackColor = true;
             // 
             // chkCompVistas
@@ -650,7 +650,7 @@ namespace OpenDBDiff.SqlServer.Ui
             this.chkCompVistas.Name = "chkCompVistas";
             this.chkCompVistas.Size = new System.Drawing.Size(54, 17);
             this.chkCompVistas.TabIndex = 17;
-            this.chkCompVistas.Text = "Views";
+            this.chkCompVistas.Text = "视图";
             this.chkCompVistas.UseVisualStyleBackColor = true;
             // 
             // chkCompExtendedProperties
@@ -663,7 +663,7 @@ namespace OpenDBDiff.SqlServer.Ui
             this.chkCompExtendedProperties.Name = "chkCompExtendedProperties";
             this.chkCompExtendedProperties.Size = new System.Drawing.Size(120, 17);
             this.chkCompExtendedProperties.TabIndex = 1;
-            this.chkCompExtendedProperties.Text = "Extended properties";
+            this.chkCompExtendedProperties.Text = "扩展属性";
             this.chkCompExtendedProperties.UseVisualStyleBackColor = true;
             // 
             // txtXML
@@ -857,7 +857,7 @@ namespace OpenDBDiff.SqlServer.Ui
             this.tabPage1.Padding = new System.Windows.Forms.Padding(3);
             this.tabPage1.Size = new System.Drawing.Size(537, 416);
             this.tabPage1.TabIndex = 0;
-            this.tabPage1.Text = "Filter by type";
+            this.tabPage1.Text = "按类型筛选";
             // 
             // gradientPanel6
             // 
@@ -876,7 +876,7 @@ namespace OpenDBDiff.SqlServer.Ui
             this.chkIgnoreNotForReplication.Name = "chkIgnoreNotForReplication";
             this.chkIgnoreNotForReplication.Size = new System.Drawing.Size(140, 17);
             this.chkIgnoreNotForReplication.TabIndex = 0;
-            this.chkIgnoreNotForReplication.Text = "Ignore not for replication";
+            this.chkIgnoreNotForReplication.Text = "忽略不用于复制的对象";
             this.chkIgnoreNotForReplication.UseVisualStyleBackColor = true;
             // 
             // gradientPanel5
@@ -934,7 +934,7 @@ namespace OpenDBDiff.SqlServer.Ui
             this.checkBox1.Name = "checkBox1";
             this.checkBox1.Size = new System.Drawing.Size(81, 17);
             this.checkBox1.TabIndex = 37;
-            this.checkBox1.Text = "Permissions";
+            this.checkBox1.Text = "权限";
             this.checkBox1.UseVisualStyleBackColor = true;
             // 
             // gradientPanel2
@@ -971,7 +971,7 @@ namespace OpenDBDiff.SqlServer.Ui
             this.chkTableChangeTracking.Name = "chkTableChangeTracking";
             this.chkTableChangeTracking.Size = new System.Drawing.Size(104, 17);
             this.chkTableChangeTracking.TabIndex = 16;
-            this.chkTableChangeTracking.Text = "Change tracking";
+            this.chkTableChangeTracking.Text = "更改跟踪";
             this.chkTableChangeTracking.UseVisualStyleBackColor = true;
             // 
             // chkTableLockEscalation
@@ -984,7 +984,7 @@ namespace OpenDBDiff.SqlServer.Ui
             this.chkTableLockEscalation.Name = "chkTableLockEscalation";
             this.chkTableLockEscalation.Size = new System.Drawing.Size(101, 17);
             this.chkTableLockEscalation.TabIndex = 15;
-            this.chkTableLockEscalation.Text = "Lock escalation";
+            this.chkTableLockEscalation.Text = "锁升级";
             this.chkTableLockEscalation.UseVisualStyleBackColor = true;
             // 
             // gradientPanel1
@@ -1003,7 +1003,7 @@ namespace OpenDBDiff.SqlServer.Ui
             this.label11.Name = "label11";
             this.label11.Size = new System.Drawing.Size(113, 13);
             this.label11.TabIndex = 3;
-            this.label11.Text = "Filter items by type";
+            this.label11.Text = "按类型筛选对象";
             // 
             // tabPage4
             // 
@@ -1018,7 +1018,7 @@ namespace OpenDBDiff.SqlServer.Ui
             this.tabPage4.Padding = new System.Windows.Forms.Padding(3);
             this.tabPage4.Size = new System.Drawing.Size(537, 416);
             this.tabPage4.TabIndex = 3;
-            this.tabPage4.Text = "Exclude by name";
+            this.tabPage4.Text = "按名称排除";
             // 
             // DeleteNameFilterButton
             // 
@@ -1028,7 +1028,7 @@ namespace OpenDBDiff.SqlServer.Ui
             this.DeleteNameFilterButton.Name = "DeleteNameFilterButton";
             this.DeleteNameFilterButton.Size = new System.Drawing.Size(58, 23);
             this.DeleteNameFilterButton.TabIndex = 6;
-            this.DeleteNameFilterButton.Text = "Delete";
+            this.DeleteNameFilterButton.Text = "删除";
             this.DeleteNameFilterButton.UseVisualStyleBackColor = true;
             this.DeleteNameFilterButton.Click += new System.EventHandler(this.DeleteNameFilterButton_Click);
             // 
@@ -1040,7 +1040,7 @@ namespace OpenDBDiff.SqlServer.Ui
             this.btnAdd.Name = "btnAdd";
             this.btnAdd.Size = new System.Drawing.Size(58, 23);
             this.btnAdd.TabIndex = 3;
-            this.btnAdd.Text = "Add";
+            this.btnAdd.Text = "添加";
             this.btnAdd.UseVisualStyleBackColor = true;
             this.btnAdd.Click += new System.EventHandler(this.btnAdd_Click);
             // 
@@ -1076,12 +1076,12 @@ namespace OpenDBDiff.SqlServer.Ui
             //
             // columnHeader1
             // 
-            this.columnHeader1.Text = "Exclusion pattern";
+            this.columnHeader1.Text = "排除模式";
             this.columnHeader1.Width = 250;
             // 
             // columnHeader2
             // 
-            this.columnHeader2.Text = "Item type";
+            this.columnHeader2.Text = "对象类型";
             this.columnHeader2.Width = 100;
             // 
             // columnHeader3
@@ -1100,7 +1100,7 @@ namespace OpenDBDiff.SqlServer.Ui
             this.btnApply.Name = "btnApply";
             this.btnApply.Size = new System.Drawing.Size(58, 23);
             this.btnApply.TabIndex = 2;
-            this.btnApply.Text = "Edit";
+            this.btnApply.Text = "编辑";
             this.btnApply.UseVisualStyleBackColor = true;
             this.btnApply.Click += new System.EventHandler(this.btnApply_Click);
             // 
@@ -1122,7 +1122,7 @@ namespace OpenDBDiff.SqlServer.Ui
             this.label1.Name = "label1";
             this.label1.Size = new System.Drawing.Size(136, 13);
             this.label1.TabIndex = 3;
-            this.label1.Text = "Exclude items by name";
+            this.label1.Text = "按名称排除对象";
             // 
             // tabPage2
             // 
@@ -1134,7 +1134,7 @@ namespace OpenDBDiff.SqlServer.Ui
             this.tabPage2.Padding = new System.Windows.Forms.Padding(3);
             this.tabPage2.Size = new System.Drawing.Size(537, 416);
             this.tabPage2.TabIndex = 1;
-            this.tabPage2.Text = "Defaults";
+            this.tabPage2.Text = "默认值";
             // 
             // gradientPanel8
             // 
@@ -1177,7 +1177,7 @@ namespace OpenDBDiff.SqlServer.Ui
             this.label12.Name = "label12";
             this.label12.Size = new System.Drawing.Size(89, 13);
             this.label12.TabIndex = 3;
-            this.label12.Text = "Default values";
+            this.label12.Text = "默认值";
             // 
             // tabPage3
             // 
@@ -1188,7 +1188,7 @@ namespace OpenDBDiff.SqlServer.Ui
             this.tabPage3.Name = "tabPage3";
             this.tabPage3.Size = new System.Drawing.Size(537, 416);
             this.tabPage3.TabIndex = 2;
-            this.tabPage3.Text = "Script";
+            this.tabPage3.Text = "脚本";
             // 
             // groupBox4
             // 
@@ -1201,7 +1201,7 @@ namespace OpenDBDiff.SqlServer.Ui
             this.groupBox4.Size = new System.Drawing.Size(525, 66);
             this.groupBox4.TabIndex = 4;
             this.groupBox4.TabStop = false;
-            this.groupBox4.Text = "When rebuilding a view with schema binding";
+            this.groupBox4.Text = "重建带架构绑定的视图时";
             // 
             // optScriptSchemaBindingAlter
             // 
@@ -1213,7 +1213,7 @@ namespace OpenDBDiff.SqlServer.Ui
             this.optScriptSchemaBindingAlter.Size = new System.Drawing.Size(120, 17);
             this.optScriptSchemaBindingAlter.TabIndex = 1;
             this.optScriptSchemaBindingAlter.TabStop = true;
-            this.optScriptSchemaBindingAlter.Text = "ALTER object twice";
+            this.optScriptSchemaBindingAlter.Text = "两次执行 ALTER 对象";
             this.optScriptSchemaBindingAlter.UseVisualStyleBackColor = true;
             // 
             // optScriptSchemaDrop
@@ -1225,7 +1225,7 @@ namespace OpenDBDiff.SqlServer.Ui
             this.optScriptSchemaDrop.Size = new System.Drawing.Size(136, 17);
             this.optScriptSchemaDrop.TabIndex = 0;
             this.optScriptSchemaDrop.TabStop = true;
-            this.optScriptSchemaDrop.Text = "DROP/CREATE object";
+            this.optScriptSchemaDrop.Text = "先 DROP 再 CREATE 对象";
             this.optScriptSchemaDrop.UseVisualStyleBackColor = true;
             // 
             // gradientPanel16
@@ -1244,7 +1244,7 @@ namespace OpenDBDiff.SqlServer.Ui
             this.label15.Name = "label15";
             this.label15.Size = new System.Drawing.Size(144, 13);
             this.label15.TabIndex = 3;
-            this.label15.Text = "Advanced script options";
+            this.label15.Text = "高级脚本选项";
             // 
             // tabPage5
             // 
@@ -1260,7 +1260,7 @@ namespace OpenDBDiff.SqlServer.Ui
             this.tabPage5.Padding = new System.Windows.Forms.Padding(3);
             this.tabPage5.Size = new System.Drawing.Size(537, 416);
             this.tabPage5.TabIndex = 4;
-            this.tabPage5.Text = "Comparison";
+            this.tabPage5.Text = "比较";
             // 
             // gradientPanel15
             // 
@@ -1277,7 +1277,7 @@ namespace OpenDBDiff.SqlServer.Ui
             this.chkIgnoreWhiteSpaceInCode.Name = "chkIgnoreWhiteSpaceInCode";
             this.chkIgnoreWhiteSpaceInCode.Size = new System.Drawing.Size(327, 17);
             this.chkIgnoreWhiteSpaceInCode.TabIndex = 2;
-            this.chkIgnoreWhiteSpaceInCode.Text = "Ignore white spaces in stored procedures, triggers and functions";
+            this.chkIgnoreWhiteSpaceInCode.Text = "忽略存储过程、触发器和函数中的空白字符";
             this.chkIgnoreWhiteSpaceInCode.UseVisualStyleBackColor = true;
             // 
             // gradientPanel14
@@ -1296,7 +1296,7 @@ namespace OpenDBDiff.SqlServer.Ui
             this.label14.Name = "label14";
             this.label14.Size = new System.Drawing.Size(247, 13);
             this.label14.TabIndex = 3;
-            this.label14.Text = "Procedures, functions and triggers options";
+            this.label14.Text = "存储过程、函数和触发器选项";
             // 
             // gradientPanel13
             // 
@@ -1314,7 +1314,7 @@ namespace OpenDBDiff.SqlServer.Ui
             this.rdoCaseSensityInCode.Name = "rdoCaseSensityInCode";
             this.rdoCaseSensityInCode.Size = new System.Drawing.Size(93, 17);
             this.rdoCaseSensityInCode.TabIndex = 2;
-            this.rdoCaseSensityInCode.Text = "Case sensitive";
+            this.rdoCaseSensityInCode.Text = "区分大小写";
             this.rdoCaseSensityInCode.UseVisualStyleBackColor = true;
             // 
             // rdoCaseInsensityInCode
@@ -1326,7 +1326,7 @@ namespace OpenDBDiff.SqlServer.Ui
             this.rdoCaseInsensityInCode.Size = new System.Drawing.Size(101, 17);
             this.rdoCaseInsensityInCode.TabIndex = 1;
             this.rdoCaseInsensityInCode.TabStop = true;
-            this.rdoCaseInsensityInCode.Text = "Case insensitive";
+            this.rdoCaseInsensityInCode.Text = "不区分大小写";
             this.rdoCaseInsensityInCode.UseVisualStyleBackColor = true;
             // 
             // gradientPanel12
@@ -1345,7 +1345,7 @@ namespace OpenDBDiff.SqlServer.Ui
             this.label13.Name = "label13";
             this.label13.Size = new System.Drawing.Size(192, 13);
             this.label13.TabIndex = 3;
-            this.label13.Text = "Collation case sensitivity options";
+            this.label13.Text = "排序规则大小写敏感性选项";
             // 
             // gradientPanel11
             // 
@@ -1364,7 +1364,7 @@ namespace OpenDBDiff.SqlServer.Ui
             this.rdoCaseSensitive.Name = "rdoCaseSensitive";
             this.rdoCaseSensitive.Size = new System.Drawing.Size(93, 17);
             this.rdoCaseSensitive.TabIndex = 2;
-            this.rdoCaseSensitive.Text = "Case sensitive";
+            this.rdoCaseSensitive.Text = "区分大小写";
             this.rdoCaseSensitive.UseVisualStyleBackColor = true;
             // 
             // rdoCaseAutomatic
@@ -1376,7 +1376,7 @@ namespace OpenDBDiff.SqlServer.Ui
             this.rdoCaseAutomatic.Size = new System.Drawing.Size(200, 17);
             this.rdoCaseAutomatic.TabIndex = 0;
             this.rdoCaseAutomatic.TabStop = true;
-            this.rdoCaseAutomatic.Text = "Automatic (detect database collation)";
+            this.rdoCaseAutomatic.Text = "自动（检测数据库排序规则）";
             this.rdoCaseAutomatic.UseVisualStyleBackColor = true;
             // 
             // rdoCaseInsensitive
@@ -1386,7 +1386,7 @@ namespace OpenDBDiff.SqlServer.Ui
             this.rdoCaseInsensitive.Name = "rdoCaseInsensitive";
             this.rdoCaseInsensitive.Size = new System.Drawing.Size(101, 17);
             this.rdoCaseInsensitive.TabIndex = 1;
-            this.rdoCaseInsensitive.Text = "Case insensitive";
+            this.rdoCaseInsensitive.Text = "不区分大小写";
             this.rdoCaseInsensitive.UseVisualStyleBackColor = true;
             // 
             // chkReloadDB
@@ -1396,7 +1396,7 @@ namespace OpenDBDiff.SqlServer.Ui
             this.chkReloadDB.Name = "chkReloadDB";
             this.chkReloadDB.Size = new System.Drawing.Size(251, 17);
             this.chkReloadDB.TabIndex = 8;
-            this.chkReloadDB.Text = "Reload database comparison after each update";
+            this.chkReloadDB.Text = "每次更新后重新加载数据库比较结果";
             this.chkReloadDB.UseVisualStyleBackColor = false;
             // 
             // IncludeSynonymsCheckBox
@@ -1409,7 +1409,7 @@ namespace OpenDBDiff.SqlServer.Ui
             this.IncludeSynonymsCheckBox.Name = "IncludeSynonymsCheckBox";
             this.IncludeSynonymsCheckBox.Size = new System.Drawing.Size(74, 17);
             this.IncludeSynonymsCheckBox.TabIndex = 28;
-            this.IncludeSynonymsCheckBox.Text = "Synonyms";
+            this.IncludeSynonymsCheckBox.Text = "同义词";
             this.IncludeSynonymsCheckBox.UseVisualStyleBackColor = true;
             // 
             // SqlOptionsFront

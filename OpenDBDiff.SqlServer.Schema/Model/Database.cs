@@ -44,67 +44,67 @@ namespace OpenDBDiff.SqlServer.Schema.Model
 
         internal SearchSchemaBase AllObjects { get; private set; }
 
-        [SchemaNode("Full Text Catalog", "FullText")]
+        [SchemaNode("全文目录", "FullText")]
         public SchemaList<FullText, Database> FullText { get; private set; }
 
-        [SchemaNode("Table Type", "Table")]
+        [SchemaNode("表类型", "Table")]
         public SchemaList<TableType, Database> TablesTypes { get; private set; }
 
-        [SchemaNode("Partition Scheme", "PartitionScheme")]
+        [SchemaNode("分区方案", "PartitionScheme")]
         public SchemaList<PartitionScheme, Database> PartitionSchemes { get; private set; }
 
-        [SchemaNode("Partition Functions", "PartitionFunction")]
+        [SchemaNode("分区函数", "PartitionFunction")]
         public SchemaList<PartitionFunction, Database> PartitionFunctions { get; private set; }
 
-        [SchemaNode("Defaults")]
+        [SchemaNode("默认值")]
         public SchemaList<Default, Database> Defaults { get; private set; }
 
-        [SchemaNode("Roles", "Rol")]
+        [SchemaNode("角色", "Rol")]
         public SchemaList<Role, Database> Roles { get; private set; }
 
-        [SchemaNode("Functions", "Function", true)]
+        [SchemaNode("函数", "Function", true)]
         public SchemaList<Function, Database> Functions { get; private set; }
 
-        [SchemaNode("Users", "User")]
+        [SchemaNode("用户", "User")]
         public SchemaList<User, Database> Users { get; private set; }
 
-        [SchemaNode("Views", "View", true)]
+        [SchemaNode("视图", "View", true)]
         public SchemaList<View, Database> Views { get; private set; }
 
-        [SchemaNode("Assemblies", "Assembly")]
+        [SchemaNode("程序集", "Assembly")]
         public SchemaList<Assembly, Database> Assemblies { get; private set; }
 
-        [SchemaNode("Synonyms", "Assembly")] // We don't have an icon for synonyms at the moment.
+        [SchemaNode("同义词", "Assembly")] // We don't have an icon for synonyms at the moment.
         public SchemaList<Synonym, Database> Synonyms { get; private set; }
 
-        [SchemaNode("DLL Triggers")]
+        [SchemaNode("DDL 触发器")]
         public SchemaList<Trigger, Database> DDLTriggers { get; private set; }
 
-        [SchemaNode("File Groups")]
+        [SchemaNode("文件组")]
         public SchemaList<FileGroup, Database> FileGroups { get; private set; }
 
-        [SchemaNode("Rules")]
+        [SchemaNode("规则")]
         public SchemaList<Rule, Database> Rules { get; private set; }
 
-        [SchemaNode("Stored Procedures", "Procedure", true)]
+        [SchemaNode("存储过程", "Procedure", true)]
         public SchemaList<StoredProcedure, Database> Procedures { get; private set; }
 
-        [SchemaNode("CLR Stored Procedures", "CLRProcedure", true)]
+        [SchemaNode("CLR 存储过程", "CLRProcedure", true)]
         public SchemaList<CLRStoredProcedure, Database> CLRProcedures { get; private set; }
 
-        [SchemaNode("CLR Functions", "CLRFunction", true)]
+        [SchemaNode("CLR 函数", "CLRFunction", true)]
         public SchemaList<CLRFunction, Database> CLRFunctions { get; private set; }
 
-        [SchemaNode("Schemas", "Schema")]
+        [SchemaNode("架构", "Schema")]
         public SchemaList<Schema, Database> Schemas { get; private set; }
 
-        [SchemaNode("XML Schemas", "XMLSchema")]
+        [SchemaNode("XML 架构", "XMLSchema")]
         public SchemaList<XMLSchema, Database> XmlSchemas { get; private set; }
 
-        [SchemaNode("Tables", "Table", true)]
+        [SchemaNode("表", "Table", true)]
         public SchemaList<Table, Database> Tables { get; private set; }
 
-        [SchemaNode("User Types", "UDT")]
+        [SchemaNode("用户类型", "UDT")]
         public SchemaList<UserDataType, Database> UserTypes { get; private set; }
 
         public SqlOption Options { get; set; }

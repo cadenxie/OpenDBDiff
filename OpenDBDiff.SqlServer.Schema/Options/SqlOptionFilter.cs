@@ -54,6 +54,20 @@ namespace OpenDBDiff.SqlServer.Schema.Options
             }
         }
 
+        /// <summary>
+        /// Copies the filter items without losing the entries that share the same
+        /// filter pattern but have a different object type.
+        /// </summary>
+        /// <param name="optionFilter">The filter to copy.</param>
+        public SqlOptionFilter(SqlOptionFilter optionFilter)
+        {
+            Items = new List<SqlOptionFilterItem>();
+            foreach (var item in optionFilter.Items)
+            {
+                Items.Add(new SqlOptionFilterItem(item.ObjectType, item.FilterPattern));
+            }
+        }
+
         public IList<SqlOptionFilterItem> Items { get; private set; }
 
         public IDictionary<string, string> GetOptions()
@@ -61,7 +75,9 @@ namespace OpenDBDiff.SqlServer.Schema.Options
             Dictionary<string, string> values = new Dictionary<string, string>();
             for (int i = 0; i < Items.Count; i++)
             {
-                values.Add(Items[i].FilterPattern, Items[i].ObjectType.ToString());
+                // The same pattern can be used with more than one object type, so the
+                // entry is replaced instead of added to avoid a duplicate key exception.
+                values[Items[i].FilterPattern] = Items[i].ObjectType.ToString();
             }
             return values;
         }

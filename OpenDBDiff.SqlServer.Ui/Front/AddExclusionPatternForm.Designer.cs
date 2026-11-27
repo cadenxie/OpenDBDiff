@@ -56,7 +56,7 @@ namespace OpenDBDiff.SqlServer.Ui
             this.groupBox1.Size = new System.Drawing.Size(310, 71);
             this.groupBox1.TabIndex = 0;
             this.groupBox1.TabStop = false;
-            this.groupBox1.Text = "Filter";
+            this.groupBox1.Text = "筛选";
             // 
             // label2
             // 
@@ -66,7 +66,7 @@ namespace OpenDBDiff.SqlServer.Ui
             this.label2.Name = "label2";
             this.label2.Size = new System.Drawing.Size(68, 13);
             this.label2.TabIndex = 3;
-            this.label2.Text = "Object Type:";
+            this.label2.Text = "对象类型：";
             // 
             // cboObjects
             // 
@@ -96,7 +96,7 @@ namespace OpenDBDiff.SqlServer.Ui
             this.label1.Name = "label1";
             this.label1.Size = new System.Drawing.Size(69, 13);
             this.label1.TabIndex = 0;
-            this.label1.Text = "Filter Pattern:";
+            this.label1.Text = "筛选模式：";
             // 
             // ApplyButton
             // 
@@ -105,7 +105,7 @@ namespace OpenDBDiff.SqlServer.Ui
             this.ApplyButton.Name = "ApplyButton";
             this.ApplyButton.Size = new System.Drawing.Size(75, 23);
             this.ApplyButton.TabIndex = 1;
-            this.ApplyButton.Text = "Apply";
+            this.ApplyButton.Text = "应用";
             this.ApplyButton.UseVisualStyleBackColor = true;
             this.ApplyButton.Click += new System.EventHandler(this.ApplyButton_Click);
             // 
@@ -117,7 +117,7 @@ namespace OpenDBDiff.SqlServer.Ui
             this.CancelFormButton.Name = "CancelFormButton";
             this.CancelFormButton.Size = new System.Drawing.Size(75, 23);
             this.CancelFormButton.TabIndex = 2;
-            this.CancelFormButton.Text = "Cancel";
+            this.CancelFormButton.Text = "取消";
             this.CancelFormButton.UseVisualStyleBackColor = true;
             this.CancelFormButton.Click += new System.EventHandler(this.CancelFormButton_Click);
             // 
@@ -134,7 +134,7 @@ namespace OpenDBDiff.SqlServer.Ui
             this.Controls.Add(this.groupBox1);
             this.Name = "AddExclusionPatternForm";
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
-            this.Text = "Filters";
+            this.Text = "筛选条件";
             this.groupBox1.ResumeLayout(false);
             this.groupBox1.PerformLayout();
             this.ResumeLayout(false);

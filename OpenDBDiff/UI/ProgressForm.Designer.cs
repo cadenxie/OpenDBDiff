@@ -59,7 +59,7 @@ namespace OpenDBDiff.UI
             this.lblName.Name = "lblName";
             this.lblName.Size = new System.Drawing.Size(200, 24);
             this.lblName.TabIndex = 24;
-            this.lblName.Text = "Compare Progress";
+            this.lblName.Text = "比较进度";
             //
             // panel1
             //
@@ -76,7 +76,7 @@ namespace OpenDBDiff.UI
             // originProgressControl
             //
             this.originProgressControl.BackColor = System.Drawing.Color.WhiteSmoke;
-            this.originProgressControl.DatabaseName = "Source:";
+            this.originProgressControl.DatabaseName = "源：";
             this.originProgressControl.Location = new System.Drawing.Point(12, 92);
             this.originProgressControl.Maximum = 100;
             this.originProgressControl.Message = "";
@@ -88,7 +88,7 @@ namespace OpenDBDiff.UI
             // destinationProgressControl
             //
             this.destinationProgressControl.BackColor = System.Drawing.Color.WhiteSmoke;
-            this.destinationProgressControl.DatabaseName = "Destination:";
+            this.destinationProgressControl.DatabaseName = "目标：";
             this.destinationProgressControl.Location = new System.Drawing.Point(12, 15);
             this.destinationProgressControl.Maximum = 100;
             this.destinationProgressControl.Message = "";
@@ -112,7 +112,7 @@ namespace OpenDBDiff.UI
             this.Name = "ProgressForm";
             this.ShowInTaskbar = false;
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
-            this.Text = "Running";
+            this.Text = "正在运行";
             this.Activated += new System.EventHandler(this.ProgressForm_Activated);
             this.gradientPanel1.ResumeLayout(false);
             this.gradientPanel1.PerformLayout();

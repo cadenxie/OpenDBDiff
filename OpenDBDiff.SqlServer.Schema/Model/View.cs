@@ -35,13 +35,13 @@ namespace OpenDBDiff.SqlServer.Schema.Model
             return item;
         }
 
-        [SchemaNode("CLR Triggers")]
+        [SchemaNode("CLR 触发器")]
         public SchemaList<CLRTrigger, View> CLRTriggers { get; set; }
 
-        [SchemaNode("Triggers")]
+        [SchemaNode("触发器")]
         public SchemaList<Trigger, View> Triggers { get; set; }
 
-        [SchemaNode("Indexes", "Index")]
+        [SchemaNode("索引", "Index")]
         public SchemaList<Index, View> Indexes { get; set; }
 
         public override Boolean IsCodeType

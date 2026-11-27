@@ -63,21 +63,21 @@ namespace OpenDBDiff.UI
                     OriginGenerator.OnProgress += new ProgressEventHandler.ProgressHandler(genData1_OnProgress);
                     DestinationGenerator.OnProgress += handler;
 
-                    this.ErrorLocation = "Loading " + destinationProgressControl.DatabaseName;
+                    this.ErrorLocation = "正在加载 " + destinationProgressControl.DatabaseName;
                     Origin = OriginGenerator.Process();
-                    originProgressControl.Message = "Complete";
+                    originProgressControl.Message = "完成";
                     originProgressControl.Value = OriginGenerator.GetMaxValue();
 
-                    this.ErrorLocation = "Loading " + originProgressControl.DatabaseName;
+                    this.ErrorLocation = "正在加载 " + originProgressControl.DatabaseName;
                     Destination = DestinationGenerator.Process();
 
                     originClone = (IDatabase)Origin.Clone(null);
 
-                    this.ErrorLocation = "Comparing Databases";
+                    this.ErrorLocation = "正在比较数据库";
                     Destination = Comparer.Compare(Origin, Destination);
                     Origin = originClone;
 
-                    destinationProgressControl.Message = "Complete";
+                    destinationProgressControl.Message = "完成";
                     destinationProgressControl.Value = DestinationGenerator.GetMaxValue();
                 }
             }

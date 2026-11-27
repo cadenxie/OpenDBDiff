@@ -67,7 +67,7 @@ namespace OpenDBDiff.UI
 
                     txtSyncScript.LexerLanguage = this.ProjectSelectorHandler.GetScriptLanguage();
                     txtSyncScript.ReadOnly = false;
-                    errorLocation = "Generating Synchronized Script";
+                    errorLocation = "正在生成同步脚本";
                     txtSyncScript.Text = progress.Destination.ToSqlDiff(this._selectedSchemas).ToSQL();
                     txtSyncScript.ReadOnly = true;
                     txtSyncScript.SetMarginWidth();
@@ -85,17 +85,17 @@ namespace OpenDBDiff.UI
                     btnUpdateAll.Enabled = true;
                 }
                 else
-                    MessageBox.Show(Owner, "Please select a valid connection string", "ERROR", MessageBoxButtons.OK,
+                    MessageBox.Show(Owner, "请选择有效的连接字符串", "错误", MessageBoxButtons.OK,
                                     MessageBoxIcon.Information);
             }
             catch (Exception ex)
             {
                 if (errorLocation == null && progress != null)
                 {
-                    errorLocation = String.Format("{0} (while {1})", progress.ErrorLocation, progress.ErrorMostRecentProgress ?? "initializing");
+                    errorLocation = String.Format("{0}（发生于 {1}）", progress.ErrorLocation, progress.ErrorMostRecentProgress ?? "初始化阶段");
                 }
 
-                throw new SchemaException("Error " + (errorLocation ?? " Comparing Databases"), ex);
+                throw new SchemaException("错误 " + (errorLocation ?? "正在比较数据库"), ex);
             }
         }
 
@@ -242,14 +242,14 @@ namespace OpenDBDiff.UI
 
         private void btnCompare_Click(object sender, EventArgs e)
         {
-            string errorLocation = "Processing Compare";
+            string errorLocation = "正在处理比较";
             try
             {
                 Cursor = Cursors.WaitCursor;
                 _selectedSchemas = schemaTreeView1.GetCheckedSchemas();
                 StartComparison();
                 schemaTreeView1.SetCheckedSchemas(_selectedSchemas);
-                errorLocation = "Saving Connections";
+                errorLocation = "正在保存连接";
                 Project.SaveLastConfiguration(LeftDatabaseSelector.ConnectionString, RightDatabaseSelector.ConnectionString);
             }
             catch (Exception ex)
@@ -348,7 +348,7 @@ namespace OpenDBDiff.UI
             }
             catch (Exception ex)
             {
-                HandleException("Save Script As", ex);
+                HandleException("脚本另存为", ex);
             }
         }
 
@@ -360,7 +360,7 @@ namespace OpenDBDiff.UI
             }
             catch (Exception ex)
             {
-                MessageBox.Show("An error ocurred while trying to copying the text to the clipboard");
+                MessageBox.Show("复制文本到剪贴板时发生错误");
                 Trace.WriteLine("ERROR: +" + ex.Message);
             }
         }
@@ -395,7 +395,7 @@ namespace OpenDBDiff.UI
                                                 case ObjectStatus.Create: sb.Append(Updater.createNew(selected, RightDatabaseSelector.ConnectionString)); break;
                                                 case ObjectStatus.Alter: sb.Append(Updater.alter(selected, RightDatabaseSelector.ConnectionString)); break;
                                                 case ObjectStatus.AlterWhitespace: sb.Append(Updater.alter(selected, RightDatabaseSelector.ConnectionString)); break;
-                                                default: sb.AppendLine($"Nothing could be found to do for table '{selected.Name}'"); break;
+                                                default: sb.AppendLine($"未找到可对表“{selected.Name}”执行的操作"); break;
                                             }
                                         }
                                         break;
@@ -407,7 +407,7 @@ namespace OpenDBDiff.UI
                                                 case ObjectStatus.Create: sb.Append(Updater.createNew(selected, RightDatabaseSelector.ConnectionString)); break;
                                                 case ObjectStatus.Alter: sb.Append(Updater.alter(selected, RightDatabaseSelector.ConnectionString)); break;
                                                 case ObjectStatus.AlterWhitespace: sb.Append(Updater.alter(selected, RightDatabaseSelector.ConnectionString)); break;
-                                                default: sb.AppendLine($"Nothing could be found to do for stored procedure '{selected.Name}'"); break;
+                                                default: sb.AppendLine($"未找到可对存储过程“{selected.Name}”执行的操作"); break;
                                             }
                                         }
                                         break;
@@ -420,7 +420,7 @@ namespace OpenDBDiff.UI
                                                 case ObjectStatus.Alter: sb.Append(Updater.alter(selected, RightDatabaseSelector.ConnectionString)); break;
                                                 case ObjectStatus.AlterWhitespace: sb.Append(Updater.alter(selected, RightDatabaseSelector.ConnectionString)); break;
                                                 case ObjectStatus.Alter | ObjectStatus.AlterBody: sb.Append(Updater.alter(selected, RightDatabaseSelector.ConnectionString)); break;
-                                                default: sb.AppendLine($"Nothing could be found to do for function '{selected.Name}'"); break;
+                                                default: sb.AppendLine($"未找到可对函数“{selected.Name}”执行的操作"); break;
                                             }
                                         }
                                         break;
@@ -433,7 +433,7 @@ namespace OpenDBDiff.UI
                                                 case ObjectStatus.Alter: sb.Append(Updater.alter(selected, RightDatabaseSelector.ConnectionString)); break;
                                                 case ObjectStatus.AlterWhitespace: sb.Append(Updater.alter(selected, RightDatabaseSelector.ConnectionString)); break;
                                                 case ObjectStatus.Alter | ObjectStatus.AlterBody: sb.Append(Updater.alter(selected, RightDatabaseSelector.ConnectionString)); break;
-                                                default: sb.AppendLine($"Nothing could be found to do for view '{selected.Name}'"); break;
+                                                default: sb.AppendLine($"未找到可对视图“{selected.Name}”执行的操作"); break;
                                             }
                                         }
                                         break;
@@ -443,7 +443,7 @@ namespace OpenDBDiff.UI
                                             switch (selected.Status)
                                             {
                                                 case ObjectStatus.Create: sb.Append(Updater.addNew(selected, RightDatabaseSelector.ConnectionString)); break;
-                                                default: sb.AppendLine($"Nothing could be found to do for '{selected.Name}'"); break;
+                                                default: sb.AppendLine($"未找到可对“{selected.Name}”执行的操作"); break;
                                             }
                                         }
                                         break;
@@ -455,9 +455,9 @@ namespace OpenDBDiff.UI
             }
 
             if (sb.Length == 0)
-                MessageBox.Show(this, "All successful.", "Success", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                MessageBox.Show(this, "全部成功。", "成功", MessageBoxButtons.OK, MessageBoxIcon.Information);
             else
-                MessageBox.Show(this, sb.ToString(), "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                MessageBox.Show(this, sb.ToString(), "错误", MessageBoxButtons.OK, MessageBoxIcon.Error);
 
             if (Options.Comparison.ReloadComparisonOnUpdate)
             {
@@ -469,7 +469,7 @@ namespace OpenDBDiff.UI
 
         private void btnUpdateAll_Click(object sender, EventArgs e)
         {
-            if (MessageBox.Show("Are you sure you want to update all?", "Confirm update", MessageBoxButtons.OKCancel) == DialogResult.OK)
+            if (MessageBox.Show("确定要全部更新吗？", "确认更新", MessageBoxButtons.OKCancel) == DialogResult.OK)
             {
                 TreeView tree = (TreeView)schemaTreeView1.Controls.Find("treeView1", true)[0];
                 TreeNode database = tree.Nodes[0];
@@ -491,9 +491,9 @@ namespace OpenDBDiff.UI
                 }
 
                 if (sb.Length == 0)
-                    MessageBox.Show(this, "Update successful.", "Success", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                    MessageBox.Show(this, "更新成功。", "成功", MessageBoxButtons.OK, MessageBoxIcon.Information);
                 else
-                    MessageBox.Show(this, sb.ToString(), "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                    MessageBox.Show(this, sb.ToString(), "错误", MessageBoxButtons.OK, MessageBoxIcon.Error);
 
                 StartComparison();
             }
@@ -503,8 +503,52 @@ namespace OpenDBDiff.UI
         {
             Options = Options ?? ProjectSelectorHandler.GetDefaultProjectOptions();
             OptionForm form = new OptionForm(this.ProjectSelectorHandler, Options);
-            form.OptionSaved += new OptionControl.OptionEventHandler((option) => Options = option);
+            form.OptionSaved += new OptionControl.OptionEventHandler((option) =>
+            {
+                Options = option;
+                SaveOptions();
+            });
             form.ShowDialog(this);
+        }
+
+        /// <summary>
+        /// Restores the comparison options saved in the previous session, so that the
+        /// user does not have to select them again.
+        /// </summary>
+        private void RestoreOptions()
+        {
+            try
+            {
+                Options = Options ?? ProjectSelectorHandler.GetDefaultProjectOptions();
+                if (Options == null) return;
+
+                var values = OptionSettings.Load();
+                if (values.Count == 0) return;
+
+                Options.SetValues(values);
+            }
+            catch (Exception ex)
+            {
+                // The saved options are only a convenience, the defaults are used when they cannot be read.
+                Trace.WriteLine("ERROR: restoring the saved options failed: " + ex.Message);
+            }
+        }
+
+        /// <summary>
+        /// Saves the comparison options, so that they are available the next time the application starts.
+        /// </summary>
+        private void SaveOptions()
+        {
+            try
+            {
+                if (Options == null) return;
+
+                OptionSettings.Save(Options.GetValues());
+            }
+            catch (Exception ex)
+            {
+                Trace.WriteLine("ERROR: saving the options failed: " + ex.Message);
+            }
         }
 
         private void LoadProjectHandlers()
@@ -527,6 +571,8 @@ namespace OpenDBDiff.UI
             {
                 toolProjectTypes.SelectedIndex = 0;
             }
+
+            RestoreOptions();
 
             var LastConfiguration = Project.GetLastConfiguration();
             if (LastConfiguration != null)
@@ -575,7 +621,7 @@ namespace OpenDBDiff.UI
                         Type = Project.ProjectType.SQLServer
                     };
 
-                    var newProjectName = InputBox.ShowInputBox("Enter the project name.", ActiveProject.ProjectName.Trim(), false)?.Trim();
+                    var newProjectName = InputBox.ShowInputBox("请输入项目名称。", ActiveProject.ProjectName.Trim(), false)?.Trim();
 
                     if (string.IsNullOrWhiteSpace(newProjectName))
                         return;
@@ -586,7 +632,7 @@ namespace OpenDBDiff.UI
             }
             catch (Exception ex)
             {
-                HandleException("Saving Project", ex);
+                HandleException("保存项目", ex);
             }
         }
 
@@ -604,11 +650,11 @@ namespace OpenDBDiff.UI
                     form.ShowDialog(this);
                 }
                 else
-                    MessageBox.Show(this, "There are currently no saved projects.", "Projects", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                    MessageBox.Show(this, "当前没有已保存的项目。", "项目", MessageBoxButtons.OK, MessageBoxIcon.Information);
             }
             catch (Exception ex)
             {
-                HandleException("Opening Project", ex);
+                HandleException("打开项目", ex);
             }
         }
 
@@ -620,7 +666,7 @@ namespace OpenDBDiff.UI
             }
             catch (Exception ex)
             {
-                HandleException("Renaming Project", ex);
+                HandleException("重命名项目", ex);
             }
         }
 
@@ -638,7 +684,7 @@ namespace OpenDBDiff.UI
             }
             catch (Exception ex)
             {
-                HandleException("Deleting Project", ex);
+                HandleException("删除项目", ex);
             }
         }
 
@@ -655,7 +701,7 @@ namespace OpenDBDiff.UI
             }
             catch (Exception ex)
             {
-                HandleException("Selecting Project", ex);
+                HandleException("选择项目", ex);
             }
         }
 

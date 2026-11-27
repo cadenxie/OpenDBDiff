@@ -1,6 +1,6 @@
-using OpenDBDiff.Abstractions.Schema;
 using OpenDBDiff.Abstractions.Schema.Model;
 using OpenDBDiff.SqlServer.Schema.Options;
+using OpenDBDiff.SqlServer.Ui.Util;
 using System;
 using System.Windows.Forms;
 
@@ -27,7 +27,7 @@ namespace OpenDBDiff.SqlServer.Ui
             foreach (SqlOptionFilterItem item in SQLOption.Filters.Items)
             {
                 var lview = new ListViewItem(item.FilterPattern);
-                lview.SubItems.Add(item.ObjectType.ToString());
+                lview.SubItems.Add(ObjectTypeDisplay.GetDescription(item.ObjectType));
                 lstFilters.Items.Add(lview);
             };
         }
@@ -257,8 +257,9 @@ namespace OpenDBDiff.SqlServer.Ui
                 {
                     if (item.Selected)
                     {
-                        var type = (ObjectType)Enum.Parse(typeof(ObjectType), item.SubItems[1].Text);
-                        var fi = new SqlOptionFilterItem(type, item.Text);
+                        // The list is filled in the same order as SQLOption.Filters.Items and the
+                        // displayed object type is localized, so it cannot be parsed back.
+                        var fi = SQLOption.Filters.Items[item.Index];
                         if (SQLOption.Filters.Items.Contains(fi))
                             SQLOption.Filters.Items.Remove(fi);
                     }

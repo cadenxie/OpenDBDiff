@@ -85,7 +85,7 @@ namespace OpenDBDiff.UI
             this.lblAdded.Name = "lblAdded";
             this.lblAdded.Size = new System.Drawing.Size(100, 20);
             this.lblAdded.TabIndex = 0;
-            this.lblAdded.Text = "Added";
+            this.lblAdded.Text = "新增";
             // 
             // lblModified
             // 
@@ -95,7 +95,7 @@ namespace OpenDBDiff.UI
             this.lblModified.Name = "lblModified";
             this.lblModified.Size = new System.Drawing.Size(100, 20);
             this.lblModified.TabIndex = 1;
-            this.lblModified.Text = "Modified";
+            this.lblModified.Text = "已修改";
             // 
             // pnlAdded
             // 
@@ -123,7 +123,7 @@ namespace OpenDBDiff.UI
             this.btnRowToRow.Name = "btnRowToRow";
             this.btnRowToRow.Size = new System.Drawing.Size(120, 30);
             this.btnRowToRow.TabIndex = 4;
-            this.btnRowToRow.Text = "Update row --> row";
+            this.btnRowToRow.Text = "更新行 → 行";
             this.btnRowToRow.UseVisualStyleBackColor = false;
             this.btnRowToRow.Click += new System.EventHandler(this.btnRowToRow_Click);
             // 
@@ -135,7 +135,7 @@ namespace OpenDBDiff.UI
             this.btnMerge.Name = "btnMerge";
             this.btnMerge.Size = new System.Drawing.Size(100, 30);
             this.btnMerge.TabIndex = 5;
-            this.btnMerge.Text = "Merge all -->";
+            this.btnMerge.Text = "全部合并 →";
             this.btnMerge.UseVisualStyleBackColor = false;
             this.btnMerge.Click += new System.EventHandler(this.btnMerge_Click);
             // 
@@ -147,7 +147,7 @@ namespace OpenDBDiff.UI
             this.btnUpdateRow.Name = "btnUpdateRow";
             this.btnUpdateRow.Size = new System.Drawing.Size(100, 30);
             this.btnUpdateRow.TabIndex = 6;
-            this.btnUpdateRow.Text = "Update row -->";
+            this.btnUpdateRow.Text = "更新行 →";
             this.btnUpdateRow.UseVisualStyleBackColor = false;
             this.btnUpdateRow.Click += new System.EventHandler(this.btnUpdateRow_Click);
             // 
@@ -160,7 +160,7 @@ namespace OpenDBDiff.UI
             this.btnCommitChanges.Name = "btnCommitChanges";
             this.btnCommitChanges.Size = new System.Drawing.Size(100, 30);
             this.btnCommitChanges.TabIndex = 7;
-            this.btnCommitChanges.Text = "Commit";
+            this.btnCommitChanges.Text = "提交";
             this.btnCommitChanges.UseVisualStyleBackColor = false;
             this.btnCommitChanges.Click += new System.EventHandler(this.btnCommitChanges_Click);
             // 
@@ -199,7 +199,7 @@ namespace OpenDBDiff.UI
             this.lblSrc.Name = "lblSrc";
             this.lblSrc.Size = new System.Drawing.Size(353, 23);
             this.lblSrc.TabIndex = 0;
-            this.lblSrc.Text = "Source";
+            this.lblSrc.Text = "源";
             // 
             // srcDgv
             // 
@@ -227,7 +227,7 @@ namespace OpenDBDiff.UI
             this.lblDestination.Name = "lblDestination";
             this.lblDestination.Size = new System.Drawing.Size(430, 23);
             this.lblDestination.TabIndex = 0;
-            this.lblDestination.Text = "Destination";
+            this.lblDestination.Text = "目标";
             // 
             // destDgv
             // 
@@ -247,7 +247,7 @@ namespace OpenDBDiff.UI
             this.Icon = ((System.Drawing.Icon)(resources.GetObject("$this.Icon")));
             this.MinimumSize = new System.Drawing.Size(478, 250);
             this.Name = "DataCompareForm";
-            this.Text = "DataCompare";
+            this.Text = "数据比较";
             this.pnlControl.ResumeLayout(false);
             this.splitContainer1.Panel1.ResumeLayout(false);
             this.splitContainer1.Panel2.ResumeLayout(false);

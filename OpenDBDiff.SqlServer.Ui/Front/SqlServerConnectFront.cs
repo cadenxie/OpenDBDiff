@@ -189,9 +189,9 @@ namespace OpenDBDiff.SqlServer.Ui
         private void btnTest_Click(object sender, EventArgs e)
         {
             if (TestConnection())
-                MessageBox.Show(this, "Test successful!", "Test", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                MessageBox.Show(this, "测试成功！", "测试", MessageBoxButtons.OK, MessageBoxIcon.Information);
             else
-                MessageBox.Show(this, "Test failed!\r\n" + ErrorConnection, "Test", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                MessageBox.Show(this, "测试失败！\r\n" + ErrorConnection, "测试", MessageBoxButtons.OK, MessageBoxIcon.Error);
         }
 
         private void AddComboItem(string item)
@@ -270,7 +270,7 @@ namespace OpenDBDiff.SqlServer.Ui
             }
             catch (Exception ex)
             {
-                MessageBox.Show(this, ex.Message, "ERROR", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                MessageBox.Show(this, ex.Message, "错误", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
             finally
             {
@@ -289,7 +289,7 @@ namespace OpenDBDiff.SqlServer.Ui
             {
                 this.Cursor = Cursors.Default;
                 cboDatabase.Items.Clear();
-                MessageBox.Show(this, ex.Message, "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                MessageBox.Show(this, ex.Message, "错误", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
             finally
             {
@@ -304,7 +304,7 @@ namespace OpenDBDiff.SqlServer.Ui
 
         public override string ToString()
         {
-            return string.Format($"Server: {ServerName}, Database: {DatabaseName}");
+            return string.Format($"服务器：{ServerName}，数据库：{DatabaseName}");
         }
 
         public object Clone()

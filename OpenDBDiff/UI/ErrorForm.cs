@@ -81,15 +81,15 @@ namespace OpenDBDiff.UI
             exceptionErrorMessage.AppendFormat("\r\n\r\n{0}", searchHash);
 
             ErrorInformation = string.Join("\r\n",
-                "1.  To report an error search first in the Github issues to see if it's already been reported.",
-                "2a. If there is no issue, click 'New issue' and paste the error details",
-                "    into the body of the issue. To copy the error press \"Copy error\"",
-                "    (At least email the details to opendbdiff@gmail.com)",
+                "1.  要报告错误，请先在 Github issues 中搜索，确认该问题是否已被报告。",
+                "2a. 如果没有相关 issue，请点击“New issue”并将错误详情粘贴到 issue 正文中。",
+                "    要复制错误信息，请点击“复制错误”按钮",
+                "    （至少也请把详情通过邮件发送至 opendbdiff@gmail.com）",
                 "",
-                "2b. If the issue exists, but your situation is different please leave a comment with the details.",
+                "2b. 如果已有相关 issue，但你的情况有所不同，请在下面留下附带详情的评论。",
                 "",
-                "•   If possible, please attach a SQL script creating the two databases with",
-                "    the minimum necessary to reproduce the problem.",
+                "•   如果可能，请附带一个创建这两个数据库的 SQL 脚本，",
+                "    只包含复现问题所必需的最少内容。",
                 ""
             ).Trim() + "\r\n\r\n" + exceptionErrorMessage.ToString();
             SearchTerm = queryString.ToString();
@@ -134,7 +134,7 @@ namespace OpenDBDiff.UI
             }
             catch (Exception ex)
             {
-                MessageBox.Show(this, "Error while trying to copy the error to the clipboard: " + ex.Message, "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                MessageBox.Show(this, "复制错误信息到剪贴板时出错：" + ex.Message, "错误", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
         }
 
@@ -146,7 +146,7 @@ namespace OpenDBDiff.UI
             }
             catch (Exception ex)
             {
-                MessageBox.Show(this, "Error while trying to search the error in the Github issues: " + ex.Message, "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                MessageBox.Show(this, "在 Github issues 中搜索该错误时出错：" + ex.Message, "错误", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
         }
 
@@ -157,7 +157,7 @@ namespace OpenDBDiff.UI
 
         private void ReportIssueButton_Click(object sender, EventArgs e)
         {
-            if (MessageBox.Show(this, "Have you searched Github to determine whether this error has already been reported?", "Searched Github", MessageBoxButtons.YesNo, MessageBoxIcon.Question, MessageBoxDefaultButton.Button2) == DialogResult.Yes)
+            if (MessageBox.Show(this, "您是否已在 Github 上搜索，以确认该错误尚未被报告？", "已搜索 Github", MessageBoxButtons.YesNo, MessageBoxIcon.Question, MessageBoxDefaultButton.Button2) == DialogResult.Yes)
             {
                 try
                 {
@@ -165,7 +165,7 @@ namespace OpenDBDiff.UI
                 }
                 catch (Exception ex)
                 {
-                    MessageBox.Show(this, "Error while trying to create a new Github issue: " + ex.Message, "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                    MessageBox.Show(this, "创建新的 Github issue 时出错：" + ex.Message, "错误", MessageBoxButtons.OK, MessageBoxIcon.Error);
                 }
             }
         }

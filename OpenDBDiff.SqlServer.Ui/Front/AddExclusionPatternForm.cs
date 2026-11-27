@@ -1,9 +1,8 @@
 ﻿using OpenDBDiff.Abstractions.Schema;
 using OpenDBDiff.SqlServer.Schema.Options;
+using OpenDBDiff.SqlServer.Ui.Util;
 using System;
-using System.ComponentModel;
 using System.Linq;
-using System.Reflection;
 using System.Windows.Forms;
 
 namespace OpenDBDiff.SqlServer.Ui
@@ -32,26 +31,10 @@ namespace OpenDBDiff.SqlServer.Ui
             }
         }
 
-        private string GetEnumDescription(Enum value)
-        {
-            FieldInfo fi = value.GetType().GetField(value.ToString());
-
-            DescriptionAttribute[] attributes =
-                (DescriptionAttribute[])fi.GetCustomAttributes(
-                typeof(DescriptionAttribute),
-                false);
-
-            if (attributes != null &&
-                attributes.Length > 0)
-                return attributes[0].Description;
-            else
-                return value.ToString();
-        }
-
         private void PopulateObjectTypeDropDownList()
         {
             var data = Enum.GetValues(typeof(ObjectType)).Cast<ObjectType>()
-                .Select(ot => new { ObjectType = ot, Description = GetEnumDescription(ot) })
+                .Select(ot => new { ObjectType = ot, Description = ObjectTypeDisplay.GetDescription(ot) })
                 .OrderBy(a => a.Description)
                 .ToList();
 
@@ -69,7 +52,7 @@ namespace OpenDBDiff.SqlServer.Ui
         {
             if (cboObjects.SelectedItem == null)
             {
-                MessageBox.Show(this, "All fields are required.", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                MessageBox.Show(this, "所有字段均为必填项。", "错误", MessageBoxButtons.OK, MessageBoxIcon.Error);
                 return;
             }
 
@@ -77,7 +60,7 @@ namespace OpenDBDiff.SqlServer.Ui
 
             if (sqlOption.Filters.Items.Contains(fi))
             {
-                MessageBox.Show(this, string.Format("The list of name filters already includes an entry for text '{0}' of type '{1}'", fi.FilterPattern, fi.ObjectType.ToString()), "Error", MessageBoxButtons.OK, MessageBoxIcon.Exclamation);
+                MessageBox.Show(this, string.Format("名称排除列表中已存在文本“{0}”（类型“{1}”）的条目", fi.FilterPattern, ObjectTypeDisplay.GetDescription(fi.ObjectType)), "错误", MessageBoxButtons.OK, MessageBoxIcon.Exclamation);
                 return;
             }
 

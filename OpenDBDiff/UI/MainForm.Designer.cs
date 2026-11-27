@@ -133,7 +133,7 @@ namespace OpenDBDiff.UI
             this.tabPage2.Padding = new System.Windows.Forms.Padding(3);
             this.tabPage2.Size = new System.Drawing.Size(834, 457);
             this.tabPage2.TabIndex = 1;
-            this.tabPage2.Text = "Schema";
+            this.tabPage2.Text = "结构";
             this.tabPage2.UseVisualStyleBackColor = true;
             // 
             // tabControl2
@@ -158,7 +158,7 @@ namespace OpenDBDiff.UI
             this.tabPage4.Padding = new System.Windows.Forms.Padding(3);
             this.tabPage4.Size = new System.Drawing.Size(469, 376);
             this.tabPage4.TabIndex = 0;
-            this.tabPage4.Text = "New object";
+            this.tabPage4.Text = "新对象";
             this.tabPage4.UseVisualStyleBackColor = true;
             // 
             // txtNewObject
@@ -178,7 +178,7 @@ namespace OpenDBDiff.UI
             this.tabPage5.Padding = new System.Windows.Forms.Padding(3);
             this.tabPage5.Size = new System.Drawing.Size(469, 376);
             this.tabPage5.TabIndex = 1;
-            this.tabPage5.Text = "Old object";
+            this.tabPage5.Text = "旧对象";
             this.tabPage5.UseVisualStyleBackColor = true;
             // 
             // txtOldObject
@@ -197,7 +197,7 @@ namespace OpenDBDiff.UI
             this.tabPage6.Name = "tabPage6";
             this.tabPage6.Size = new System.Drawing.Size(469, 376);
             this.tabPage6.TabIndex = 2;
-            this.tabPage6.Text = "Diff";
+            this.tabPage6.Text = "差异";
             this.tabPage6.UseVisualStyleBackColor = true;
             // 
             // txtDiff
@@ -231,7 +231,7 @@ namespace OpenDBDiff.UI
             this.label3.Name = "label3";
             this.label3.Size = new System.Drawing.Size(62, 13);
             this.label3.TabIndex = 5;
-            this.label3.Text = "Drop object";
+            this.label3.Text = "删除对象";
             // 
             // label2
             // 
@@ -240,7 +240,7 @@ namespace OpenDBDiff.UI
             this.label2.Name = "label2";
             this.label2.Size = new System.Drawing.Size(77, 13);
             this.label2.TabIndex = 4;
-            this.label2.Text = "Alter old object";
+            this.label2.Text = "修改旧对象";
             // 
             // label1
             // 
@@ -249,7 +249,7 @@ namespace OpenDBDiff.UI
             this.label1.Name = "label1";
             this.label1.Size = new System.Drawing.Size(93, 13);
             this.label1.TabIndex = 3;
-            this.label1.Text = "Create new object";
+            this.label1.Text = "创建新对象";
             // 
             // panel5
             // 
@@ -298,7 +298,7 @@ namespace OpenDBDiff.UI
             this.tabPage1.Padding = new System.Windows.Forms.Padding(3);
             this.tabPage1.Size = new System.Drawing.Size(834, 457);
             this.tabPage1.TabIndex = 0;
-            this.tabPage1.Text = "Synchronized script";
+            this.tabPage1.Text = "同步脚本";
             this.tabPage1.UseVisualStyleBackColor = true;
             // 
             // panel1
@@ -330,7 +330,7 @@ namespace OpenDBDiff.UI
             this.tabPage3.Padding = new System.Windows.Forms.Padding(3);
             this.tabPage3.Size = new System.Drawing.Size(834, 457);
             this.tabPage3.TabIndex = 2;
-            this.tabPage3.Text = "Action report";
+            this.tabPage3.Text = "操作报告";
             this.tabPage3.UseVisualStyleBackColor = true;
             // 
             // textBox1
@@ -349,7 +349,7 @@ namespace OpenDBDiff.UI
             // saveFileDialog1
             // 
             this.saveFileDialog1.DefaultExt = "sql";
-            this.saveFileDialog1.Filter = "SQL File|*.sql";
+            this.saveFileDialog1.Filter = "SQL 文件|*.sql";
             // 
             // PanelGlobal
             // 
@@ -426,15 +426,15 @@ namespace OpenDBDiff.UI
             // 
             this.toolLblProjectType.Name = "toolLblProjectType";
             this.toolLblProjectType.Size = new System.Drawing.Size(74, 22);
-            this.toolLblProjectType.Text = "Project Type:";
+            this.toolLblProjectType.Text = "项目类型：";
             // 
             // toolProjectTypes
             // 
             this.toolProjectTypes.AutoSize = false;
             this.toolProjectTypes.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
             this.toolProjectTypes.Items.AddRange(new object[] {
-            "SQL Sever 2005",
-            "MySQL 5.0 or Higher",
+            "SQL Server 2005",
+            "MySQL 5.0 或更高版本",
             "Sybase 12.5"});
             this.toolProjectTypes.Name = "toolProjectTypes";
             this.toolProjectTypes.Size = new System.Drawing.Size(200, 23);
@@ -464,7 +464,7 @@ namespace OpenDBDiff.UI
             this.SwapButton.Name = "SwapButton";
             this.SwapButton.Size = new System.Drawing.Size(34, 166);
             this.SwapButton.TabIndex = 12;
-            this.toolTip1.SetToolTip(this.SwapButton, "Swap source and destination");
+            this.toolTip1.SetToolTip(this.SwapButton, "交换源数据库与目标数据库");
             this.SwapButton.UseVisualStyleBackColor = true;
             this.SwapButton.Click += new System.EventHandler(this.SwapButton_Click);
             // 
@@ -477,7 +477,7 @@ namespace OpenDBDiff.UI
             this.btnCompare.Name = "btnCompare";
             this.btnCompare.Size = new System.Drawing.Size(95, 55);
             this.btnCompare.TabIndex = 4;
-            this.btnCompare.Text = "Compare";
+            this.btnCompare.Text = "比较";
             this.btnCompare.TextAlign = System.Drawing.ContentAlignment.BottomCenter;
             this.btnCompare.UseVisualStyleBackColor = true;
             this.btnCompare.Click += new System.EventHandler(this.btnCompare_Click);
@@ -491,7 +491,7 @@ namespace OpenDBDiff.UI
             this.btnOptions.Name = "btnOptions";
             this.btnOptions.Size = new System.Drawing.Size(95, 55);
             this.btnOptions.TabIndex = 5;
-            this.btnOptions.Text = "Options";
+            this.btnOptions.Text = "选项";
             this.btnOptions.TextAlign = System.Drawing.ContentAlignment.BottomCenter;
             this.btnOptions.UseVisualStyleBackColor = true;
             this.btnOptions.Click += new System.EventHandler(this.btnOptions_Click);
@@ -506,7 +506,7 @@ namespace OpenDBDiff.UI
             this.btnSaveAs.Name = "btnSaveAs";
             this.btnSaveAs.Size = new System.Drawing.Size(95, 55);
             this.btnSaveAs.TabIndex = 6;
-            this.btnSaveAs.Text = "Save as";
+            this.btnSaveAs.Text = "另存为";
             this.btnSaveAs.TextAlign = System.Drawing.ContentAlignment.BottomCenter;
             this.btnSaveAs.UseVisualStyleBackColor = true;
             this.btnSaveAs.Click += new System.EventHandler(this.btnSaveAs_Click);
@@ -521,7 +521,7 @@ namespace OpenDBDiff.UI
             this.btnCopy.Name = "btnCopy";
             this.btnCopy.Size = new System.Drawing.Size(95, 55);
             this.btnCopy.TabIndex = 7;
-            this.btnCopy.Text = "Copy script";
+            this.btnCopy.Text = "复制脚本";
             this.btnCopy.TextAlign = System.Drawing.ContentAlignment.BottomCenter;
             this.btnCopy.UseVisualStyleBackColor = true;
             this.btnCopy.Click += new System.EventHandler(this.btnCopy_Click);
@@ -536,9 +536,10 @@ namespace OpenDBDiff.UI
             this.btnUpdate.Name = "btnUpdate";
             this.btnUpdate.Size = new System.Drawing.Size(95, 55);
             this.btnUpdate.TabIndex = 8;
-            this.btnUpdate.Text = "Update selected";
+            this.btnUpdate.Text = "更新所选";
             this.btnUpdate.TextAlign = System.Drawing.ContentAlignment.BottomCenter;
             this.btnUpdate.UseVisualStyleBackColor = true;
+            this.btnUpdate.Visible = false;
             this.btnUpdate.Click += new System.EventHandler(this.btnUpdate_Click);
             // 
             // btnCompareTableData
@@ -547,11 +548,11 @@ namespace OpenDBDiff.UI
             this.btnCompareTableData.Enabled = false;
             this.btnCompareTableData.Image = global::OpenDBDiff.Properties.Resources.table_analysis;
             this.btnCompareTableData.ImageAlign = System.Drawing.ContentAlignment.TopCenter;
-            this.btnCompareTableData.Location = new System.Drawing.Point(3, 308);
+            this.btnCompareTableData.Location = new System.Drawing.Point(3, 247);
             this.btnCompareTableData.Name = "btnCompareTableData";
             this.btnCompareTableData.Size = new System.Drawing.Size(95, 55);
             this.btnCompareTableData.TabIndex = 9;
-            this.btnCompareTableData.Text = "Compare data";
+            this.btnCompareTableData.Text = "比较数据";
             this.btnCompareTableData.TextAlign = System.Drawing.ContentAlignment.BottomCenter;
             this.btnCompareTableData.UseVisualStyleBackColor = true;
             this.btnCompareTableData.Click += new System.EventHandler(this.btnCompareTableData_Click);
@@ -567,9 +568,10 @@ namespace OpenDBDiff.UI
             this.btnUpdateAll.Name = "btnUpdateAll";
             this.btnUpdateAll.Size = new System.Drawing.Size(95, 55);
             this.btnUpdateAll.TabIndex = 10;
-            this.btnUpdateAll.Text = "Update all";
+            this.btnUpdateAll.Text = "全部更新";
             this.btnUpdateAll.TextAlign = System.Drawing.ContentAlignment.BottomCenter;
             this.btnUpdateAll.UseVisualStyleBackColor = true;
+            this.btnUpdateAll.Visible = false;
             this.btnUpdateAll.Click += new System.EventHandler(this.btnUpdateAll_Click);
             // 
             // btnNewProject
@@ -581,7 +583,7 @@ namespace OpenDBDiff.UI
             this.btnNewProject.Name = "btnNewProject";
             this.btnNewProject.Size = new System.Drawing.Size(113, 33);
             this.btnNewProject.TabIndex = 15;
-            this.btnNewProject.Text = "New project";
+            this.btnNewProject.Text = "新建项目";
             this.btnNewProject.UseVisualStyleBackColor = false;
             this.btnNewProject.Click += new System.EventHandler(this.btnNewProject_Click);
             // 
@@ -594,7 +596,7 @@ namespace OpenDBDiff.UI
             this.btnSaveProject.Name = "btnSaveProject";
             this.btnSaveProject.Size = new System.Drawing.Size(113, 33);
             this.btnSaveProject.TabIndex = 13;
-            this.btnSaveProject.Text = "Save project";
+            this.btnSaveProject.Text = "保存项目";
             this.btnSaveProject.UseVisualStyleBackColor = false;
             this.btnSaveProject.Click += new System.EventHandler(this.btnSaveProject_Click);
             // 
@@ -607,7 +609,7 @@ namespace OpenDBDiff.UI
             this.btnProject.Name = "btnProject";
             this.btnProject.Size = new System.Drawing.Size(113, 33);
             this.btnProject.TabIndex = 12;
-            this.btnProject.Text = "Open project";
+            this.btnProject.Text = "打开项目";
             this.btnProject.UseVisualStyleBackColor = false;
             this.btnProject.Click += new System.EventHandler(this.btnProject_Click);
             // 
@@ -617,7 +619,7 @@ namespace OpenDBDiff.UI
             this.toolOpenProject.ImageTransparentColor = System.Drawing.Color.Magenta;
             this.toolOpenProject.Name = "toolOpenProject";
             this.toolOpenProject.Size = new System.Drawing.Size(96, 22);
-            this.toolOpenProject.Text = "&Open Project";
+            this.toolOpenProject.Text = "打开项目(&O)";
             // 
             // toolNewProject
             // 
@@ -625,7 +627,7 @@ namespace OpenDBDiff.UI
             this.toolNewProject.ImageTransparentColor = System.Drawing.Color.Magenta;
             this.toolNewProject.Name = "toolNewProject";
             this.toolNewProject.Size = new System.Drawing.Size(91, 22);
-            this.toolNewProject.Text = "&New Project";
+            this.toolNewProject.Text = "新建项目(&N)";
             // 
             // toolSaveProject
             // 
@@ -633,7 +635,7 @@ namespace OpenDBDiff.UI
             this.toolSaveProject.ImageTransparentColor = System.Drawing.Color.Magenta;
             this.toolSaveProject.Name = "toolSaveProject";
             this.toolSaveProject.Size = new System.Drawing.Size(91, 22);
-            this.toolSaveProject.Text = "&Save Project";
+            this.toolSaveProject.Text = "保存项目(&S)";
             // 
             // schemaTreeView1
             // 

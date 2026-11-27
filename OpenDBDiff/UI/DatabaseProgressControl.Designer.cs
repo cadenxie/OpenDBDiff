@@ -56,7 +56,7 @@ namespace OpenDBDiff.UI
             this.lblDatabase.Name = "lblDatabase";
             this.lblDatabase.Size = new System.Drawing.Size(72, 13);
             this.lblDatabase.TabIndex = 34;
-            this.lblDatabase.Text = "Database1:";
+            this.lblDatabase.Text = "数据库1：";
             //
             // lblMessage
             //

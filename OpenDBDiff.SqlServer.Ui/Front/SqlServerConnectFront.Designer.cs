@@ -65,7 +65,7 @@ namespace OpenDBDiff.SqlServer.Ui
             this.label4.Name = "label4";
             this.label4.Size = new System.Drawing.Size(56, 13);
             this.label4.TabIndex = 16;
-            this.label4.Text = "Password:";
+            this.label4.Text = "密码：";
             //
             // label3
             //
@@ -74,7 +74,7 @@ namespace OpenDBDiff.SqlServer.Ui
             this.label3.Name = "label3";
             this.label3.Size = new System.Drawing.Size(58, 13);
             this.label3.TabIndex = 15;
-            this.label3.Text = "Username:";
+            this.label3.Text = "用户名：";
             //
             // label2
             //
@@ -83,7 +83,7 @@ namespace OpenDBDiff.SqlServer.Ui
             this.label2.Name = "label2";
             this.label2.Size = new System.Drawing.Size(66, 13);
             this.label2.TabIndex = 14;
-            this.label2.Text = "Server Host:";
+            this.label2.Text = "服务器：";
             //
             // cboServer
             //
@@ -103,8 +103,8 @@ namespace OpenDBDiff.SqlServer.Ui
             this.cboAuthentication.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
             this.cboAuthentication.FormattingEnabled = true;
             this.cboAuthentication.Items.AddRange(new object[] {
-            "Windows Authentication",
-            "SQL Server Authentication"});
+            "Windows 身份验证",
+            "SQL Server 身份验证"});
             this.cboAuthentication.Location = new System.Drawing.Point(82, 55);
             this.cboAuthentication.Name = "cboAuthentication";
             this.cboAuthentication.Size = new System.Drawing.Size(180, 21);
@@ -118,7 +118,7 @@ namespace OpenDBDiff.SqlServer.Ui
             this.label5.Name = "label5";
             this.label5.Size = new System.Drawing.Size(75, 13);
             this.label5.TabIndex = 20;
-            this.label5.Text = "Authentication";
+            this.label5.Text = "身份验证";
             //
             // cboDatabase
             //
@@ -136,7 +136,7 @@ namespace OpenDBDiff.SqlServer.Ui
             this.label6.Name = "label6";
             this.label6.Size = new System.Drawing.Size(56, 13);
             this.label6.TabIndex = 23;
-            this.label6.Text = "Database:";
+            this.label6.Text = "数据库：";
             //
             // txtUsername
             //
@@ -155,7 +155,7 @@ namespace OpenDBDiff.SqlServer.Ui
             this.btnTest.Name = "btnTest";
             this.btnTest.Size = new System.Drawing.Size(54, 28);
             this.btnTest.TabIndex = 5;
-            this.btnTest.Text = "Test";
+            this.btnTest.Text = "测试";
             this.btnTest.UseVisualStyleBackColor = true;
             this.btnTest.Click += new System.EventHandler(this.btnTest_Click);
             //
@@ -167,7 +167,7 @@ namespace OpenDBDiff.SqlServer.Ui
             this.lblName.Name = "lblName";
             this.lblName.Size = new System.Drawing.Size(105, 13);
             this.lblName.TabIndex = 24;
-            this.lblName.Text = "Source Database";
+            this.lblName.Text = "源数据库";
             //
             // gradientPanel1
             //

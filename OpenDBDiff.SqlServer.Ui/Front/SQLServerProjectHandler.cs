@@ -31,7 +31,7 @@ namespace OpenDBDiff.SqlServer.Ui
             this.DestinationControl.Name = "DestinationControl";
             this.DestinationControl.Anchor = (AnchorStyles)((int)AnchorStyles.Bottom + (int)AnchorStyles.Left + (int)AnchorStyles.Right);
             this.DestinationControl.TabIndex = 10;
-            this.DestinationControl.Text = "Destination database:";
+            this.DestinationControl.Text = "目标数据库：";
 
             return this.DestinationControl;
         }
@@ -51,7 +51,7 @@ namespace OpenDBDiff.SqlServer.Ui
             SourceControl.Name = "SourceControl";
             SourceControl.Anchor = (AnchorStyles)((int)AnchorStyles.Bottom + (int)AnchorStyles.Left + (int)AnchorStyles.Right);
             SourceControl.TabIndex = 10;
-            SourceControl.Text = "Source database:";
+            SourceControl.Text = "源数据库：";
 
             return SourceControl;
         }
@@ -145,7 +145,7 @@ namespace OpenDBDiff.SqlServer.Ui
 
         public override string ToString()
         {
-            return "SQLServer 2005 or higher";
+            return "SQL Server 2005 或更高版本";
         }
     }
 }

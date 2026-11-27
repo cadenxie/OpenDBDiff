@@ -38,7 +38,7 @@ namespace OpenDBDiff.CLI
 
             if (Debugger.IsAttached)
             {
-                Console.WriteLine("Press any key to continue...");
+                Console.WriteLine("按任意键继续...");
                 Console.ReadKey(false);
             }
 
@@ -67,23 +67,23 @@ namespace OpenDBDiff.CLI
                 {
                     Generate sql = new Generate();
                     sql.ConnectionString = options.Before;
-                    Console.WriteLine("Reading first database...");
+                    Console.WriteLine("正在读取第一个数据库...");
                     sql.Options = SqlFilter;
                     origin = sql.Process();
 
                     sql.ConnectionString = options.After;
-                    Console.WriteLine("Reading second database...");
+                    Console.WriteLine("正在读取第二个数据库...");
                     destination = sql.Process();
-                    Console.WriteLine("Comparing databases schemas...");
+                    Console.WriteLine("正在比较数据库结构...");
                     origin = Generate.Compare(origin, destination);
                     // temporary work-around: run twice just like GUI
                     origin.ToSqlDiff(new System.Collections.Generic.List<ISchemaBase>());
 
-                    Console.WriteLine("Generating SQL file...");
+                    Console.WriteLine("正在生成 SQL 文件...");
                     var script = origin.ToSqlDiff(new System.Collections.Generic.List<ISchemaBase>()).ToSQL();
                     if (!string.IsNullOrWhiteSpace(options.OutputFile))
                     {
-                        Console.WriteLine("Writing action script to {0}", options.OutputFile);
+                        Console.WriteLine("正在将操作脚本写入 {0}", options.OutputFile);
                         SaveFile(options.OutputFile, script);
                     }
                     else
@@ -101,7 +101,7 @@ namespace OpenDBDiff.CLI
                 if (string.IsNullOrWhiteSpace(newIssueUri))
                     newIssueUri = "https://github.com/OpenDBDiff/OpenDBDiff/issues/new";
 
-                Console.WriteLine($"{ex.Message}\r\n{ex.StackTrace}\r\n\r\nPlease report this issue at {newIssueUri}.");
+                Console.WriteLine($"{ex.Message}\r\n{ex.StackTrace}\r\n\r\n请在 {newIssueUri} 报告此问题。");
                 Console.WriteLine();
             }
 
