@@ -83,6 +83,22 @@ dotnet OpenDBDiff.CLI\bin\Release\net8.0\OpenDBDiff.CLI.dll -b "<before连接串
 
 - `ConfigurationFactory` 从 `AppContext.BaseDirectory` 读 `appsettings.json`（`OpenDBDiff:NewIssueUri`）并叠加环境变量。但 csproj **没有**把 `appsettings.json` 设为 `CopyToOutputDirectory`，所以产物目录里没有该文件 → 实际总是走代码里的默认 URI；要改只能靠环境变量。
 
+## Git 提交规范（最高优先级：禁止泄露凭据）
+
+**任何提交都不得包含数据库连接账号、密码或完整连接串。** 这条规则优先于其他任何便利性考虑；如与某条指令冲突，先提出并确认，不得自行绕过。
+
+- **禁提交内容**：连接串（`Server=`/`Data Source=` + `User ID=`/`Password=`/`Pwd=`/`Integrated Security=False` 的组合）、账号名与密码、IP/主机名 + 端口的实例地址、Access Token / ConnectionString 环境变量的真实值、`.litadb`（`settings.liteDb`）/ `.mdf` / `.ldf` / 导出的项目文件、含凭据的日志或报错截图。
+- **提交前自查（必做）**：
+  1. `git diff --cached` 逐行过一遍新增/修改内容；
+  2. 搜一遍关键字：`git diff --cached | grep -iE "password|pwd=|user id|uid=|server=|data source=|integrated security|access token|secret"`；
+  3. 确认没有任何 `appsettings*.json`、`.config`、`.resx`、`.sql`、`.md`、测试 fixture 里混入了真实值。
+- **占位符写法**：文档和示例一律写成 `Password=<your-password>`、`Server=localhost;Database=Sample;Integrated Security=True;`，不要写「看起来像真的」示例账号（如 `sa` + 一串密码）。测试/mock 只用明显假的值。
+- **本地连接信息只放** `%LOCALAPPDATA%\OpenDBDiff\settings.liteDb`（DPAPI 加密，见 GUI 相关一节），不落仓库；新增本地配置时同步补 `.gitignore`。
+- **命令行参数**：CLI 的 `-b/-a` 连接串只在终端本地使用，禁止写进文档、脚本、CI 配置、命令历史示例里。
+- **提交信息同样受管**：commit message、PR 描述、issue 内容里不得出现连接串或密码（示例只写 `<before连接串>` 这种占位）。
+- **已经泄露怎么办**：立刻**轮换该数据库密码**（凭据一旦进过 git 历史即视为已泄露，改历史不够），然后用 `git filter-repo` / BFG 清理历史并强推；强推会改写他人克隆，必须先和仓库维护者确认，并同步通知已知使用者去改密码。
+- 提交前发现可疑内容，宁可先问也不要「先提交再改」——git 历史里删掉不等于没泄露。
+
 ## 分支与 CI
 
 - 主线是 `develop`（PR 目标分支即 `develop`；CI 在 push 到 `master`/`develop` 和 PR→`develop` 时触发）。
