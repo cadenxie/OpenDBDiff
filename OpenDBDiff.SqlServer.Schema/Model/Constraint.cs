@@ -52,6 +52,7 @@ namespace OpenDBDiff.SqlServer.Schema.Model
             col.IsDisabled = this.IsDisabled;
             col.Definition = this.Definition;
             col.Guid = this.Guid;
+            col.OriginalName = this.OriginalName;
             return col;
         }
 
@@ -130,6 +131,25 @@ namespace OpenDBDiff.SqlServer.Schema.Model
         public string RelationalTableFullName { get; set; }
 
         /// <summary>
+        /// Nombre que tenía la constraint en la base de origen.
+        /// Se usa cuando la constraint se altera (drop + create) y su nombre cambió, para que
+        /// el DROP se haga con el nombre real de la constraint y el CREATE con el nombre nuevo.
+        /// </summary>
+        public string OriginalName { get; set; }
+
+        /// <summary>
+        /// Nombre con el que se debe eliminar la constraint.
+        /// </summary>
+        private string DropName
+        {
+            get
+            {
+                if (String.IsNullOrEmpty(this.OriginalName)) return this.Name;
+                return this.OriginalName;
+            }
+        }
+
+        /// <summary>
         /// Compara dos campos y devuelve true si son iguales, caso contrario, devuelve false.
         /// </summary>
         public static Boolean Compare(Constraint origin, Constraint destination)
@@ -152,6 +172,19 @@ namespace OpenDBDiff.SqlServer.Schema.Model
             if ((origin.Index != null) && (destination.Index != null))
                 return Index.Compare(origin.Index, destination.Index);
             return true;
+        }
+
+        /// <summary>
+        /// Compara dos Primary Keys y devuelve true si son iguales, caso contrario, devuelve false.
+        /// Para las Primary Keys solo se comparan las columnas: el nombre de la Primary Key
+        /// no se tiene en cuenta, ya que el mismo juego de columnas puede tener nombres
+        /// distintos en cada base de datos.
+        /// </summary>
+        public static Boolean ComparePrimaryKey(Constraint origin, Constraint destination)
+        {
+            if (destination == null) throw new ArgumentNullException("destination");
+            if (origin == null) throw new ArgumentNullException("origin");
+            return ConstraintColumns.Compare(origin.Columns, destination.Columns);
         }
 
         private string ToSQLGeneric(ConstraintType consType)
@@ -326,7 +359,7 @@ namespace OpenDBDiff.SqlServer.Schema.Model
 
         public string ToSqlDrop(string FileGroupName)
         {
-            string sql = "ALTER TABLE " + ((Table)Parent).FullName + " DROP CONSTRAINT [" + Name + "]";
+            string sql = "ALTER TABLE " + ((Table)Parent).FullName + " DROP CONSTRAINT [" + DropName + "]";
             if (!String.IsNullOrEmpty(FileGroupName)) sql += " WITH (MOVE TO [" + FileGroupName + "])";
             sql += "\r\nGO\r\n";
             return sql;

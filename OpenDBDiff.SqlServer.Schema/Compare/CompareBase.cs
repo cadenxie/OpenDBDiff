@@ -44,7 +44,7 @@ namespace OpenDBDiff.SqlServer.Schema.Compare
                 {
                     node = destinationFields[destinationIndex];
                     Generate.RaiseOnCompareProgress("Comparing Destination {0}: [{1}]", node.ObjectType, node.Name);
-                    if (!originFields.Contains(node.FullName))
+                    if (!Exists(originFields, node))
                     {
                         Generate.RaiseOnCompareProgress("Adding {0}: [{1}]", node.ObjectType, node.Name);
                         DoNew<Root>(originFields, node);
@@ -63,7 +63,7 @@ namespace OpenDBDiff.SqlServer.Schema.Compare
                 {
                     node = originFields[originIndex];
                     Generate.RaiseOnCompareProgress("Comparing Source {0}: [{1}]", node.ObjectType, node.Name);
-                    if (!destinationFields.Contains(node.FullName))
+                    if (!Exists(destinationFields, node))
                     {
                         Generate.RaiseOnCompareProgress("Deleting {0}: [{1}]", node.ObjectType, node.Name);
                         DoDelete(node);
@@ -73,6 +73,28 @@ namespace OpenDBDiff.SqlServer.Schema.Compare
                     has = true;
                 }
             }
+        }
+
+        /// <summary>
+        /// Indica si el objeto indicado ya existe en la colección.
+        /// Por defecto se lo busca por su nombre completo, pero las subclases pueden sobrescribir
+        /// este método para comparar por otro criterio (por ejemplo, las columnas de una Primary Key,
+        /// cuyo nombre no se tiene en cuenta).
+        /// </summary>
+        protected virtual bool Exists<Root>(SchemaList<T, Root> fields, T node) where Root : ISchemaBase
+        {
+            return fields.Contains(node.FullName);
+        }
+
+        /// <summary>
+        /// Devuelve el objeto de la colección que corresponde al objeto indicado.
+        /// Por defecto se lo busca por su nombre completo, pero las subclases pueden sobrescribir
+        /// este método para buscarlo por otro criterio (por ejemplo, las columnas de una Primary Key,
+        /// cuyo nombre no se tiene en cuenta).
+        /// </summary>
+        protected virtual T Find<Root>(SchemaList<T, Root> fields, T node) where Root : ISchemaBase
+        {
+            return fields[node.FullName];
         }
 
         protected static void CompareExtendedProperties(ISQLServerSchemaBase origin, ISQLServerSchemaBase destination)

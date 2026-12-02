@@ -221,15 +221,7 @@ namespace OpenDBDiff.UI
                 return;
             }
 
-            var db = schemaTreeView1.LeftDatabase as IDatabase;
-            if (db != null)
-            {
-                this._selectedSchemas = this.schemaTreeView1.GetCheckedSchemas();
-                this.txtSyncScript.ReadOnly = false;
-                this.txtSyncScript.Text = db.ToSqlDiff(this._selectedSchemas).ToSQL();
-                this.txtSyncScript.ReadOnly = true;
-                txtSyncScript.SetMarginWidth();
-            }
+            RefreshSyncScript();
         }
 
         private void btnCompareTableData_Click(object sender, EventArgs e)
@@ -249,6 +241,8 @@ namespace OpenDBDiff.UI
                 _selectedSchemas = schemaTreeView1.GetCheckedSchemas();
                 StartComparison();
                 schemaTreeView1.SetCheckedSchemas(_selectedSchemas);
+                /*The tree is rebuilt while comparing, so the script has to be regenerated to match the current selection*/
+                RefreshSyncScript();
                 errorLocation = "正在保存连接";
                 Project.SaveLastConfiguration(LeftDatabaseSelector.ConnectionString, RightDatabaseSelector.ConnectionString);
             }
@@ -322,6 +316,37 @@ namespace OpenDBDiff.UI
             }*/
         }
 
+        /// <summary>
+        /// Generates the synchronization script for the objects currently checked in the tree.
+        /// Both "Save as" and "Copy script" use this method, so their contents are always the same.
+        /// </summary>
+        /// <returns>The script; null when there is no comparison result yet (no database on the left).</returns>
+        private string GenerateSyncScript()
+        {
+            var db = schemaTreeView1.LeftDatabase as IDatabase;
+            if (db == null) return null;
+
+            this._selectedSchemas = this.schemaTreeView1.GetCheckedSchemas();
+            return db.ToSqlDiff(this._selectedSchemas).ToSQL();
+        }
+
+        /// <summary>
+        /// Regenerates the synchronization script for the objects currently checked in the tree
+        /// and refreshes the script box with it.
+        /// </summary>
+        /// <returns>The script; null when there is no comparison result yet (no database on the left).</returns>
+        private string RefreshSyncScript()
+        {
+            string script = GenerateSyncScript();
+            if (script == null) return null;
+
+            this.txtSyncScript.ReadOnly = false;
+            this.txtSyncScript.Text = script;
+            this.txtSyncScript.ReadOnly = true;
+            this.txtSyncScript.SetMarginWidth();
+            return script;
+        }
+
         private void btnSaveAs_Click(object sender, EventArgs e)
         {
             try
@@ -337,10 +362,10 @@ namespace OpenDBDiff.UI
                     var db = schemaTreeView1.LeftDatabase as IDatabase;
                     if (db != null)
                     {
+                        string script = GenerateSyncScript();
                         using (StreamWriter writer = new StreamWriter(saveFileDialog1.FileName, false))
                         {
-                            this._selectedSchemas = this.schemaTreeView1.GetCheckedSchemas();
-                            writer.Write(db.ToSqlDiff(this._selectedSchemas).ToSQL());
+                            writer.Write(script);
                             writer.Close();
                         }
                     }
@@ -356,7 +381,11 @@ namespace OpenDBDiff.UI
         {
             try
             {
-                System.Windows.Forms.Clipboard.SetText(txtSyncScript.Text);
+                /*Regenerate the script for the current selection, so the copied text is the same as the saved script*/
+                string script = RefreshSyncScript();
+                if (script == null) return;
+
+                System.Windows.Forms.Clipboard.SetText(script);
             }
             catch (Exception ex)
             {

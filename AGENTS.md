@@ -52,9 +52,15 @@ dotnet OpenDBDiff.CLI\bin\Release\net8.0\OpenDBDiff.CLI.dll -b "<before连接串
 
 坑：
 
-- `ToSqlDiff` **有副作用**（会 `SetWasInsertInDiffList`、写状态标记），第一次调用会"消耗"差异。因此 CLI 里必须调两次并丢弃第一次结果（见 `OpenDBDiff.CLI/Program.cs` 第 80 行的 workaround）。改这条链路时务必保留该约定。
+- `ToSqlDiff` **有副作用**（会 `SetWasInsertInDiffList`、写状态标记）。列表里的对象在 `SchemaList.ToSqlDiff` 开头会被 `ResetWasInsertInDiffList()` 重置，但**列的 default constraint（`ColumnConstraint`）不属于任何列表**，所以在 `Columns.ToSqlDiff` 里单独重置它 —— 否则第二次生成脚本就会丢掉 default constraint 的语句（并报 `DIFF-ERROR Missing Alter script`）。现在脚本可以重复生成且结果一致，CLI 里「调用两次丢弃第一次」的 workaround 已属多余（保留无害）。
 - **方向约定**：GUI 界面左=**destination**、右=**origin**，脚本用于把右(origin) 迁移到左(destination)；CLI 则是 `--before`=origin、`--after`=destination。
 - `Generate.Compare` 是 `static`，因此进度事件 `OnCompareProgress` 也是 static（见 `Generate.cs` 里的 TODO 注释）。
+- **主键（PK）比对规则**：勾选「约束-主键」后，Primary Key **按列匹配、且只比列**（`Constraint.ComparePrimaryKey`），**主键名字不参与比对**：
+  - 匹配时先按名字找，找不到再按"列相同（顺序也相同）"找（`Compare/CompareConstraints.cs` 覆写了 `CompareBase` 新增的 `Exists`/`Find` 钩子）；
+  - 列相同、名字不同 → **视为无差异**（不出脚本、树里不变色）；
+  - 列不同 → `DROP CONSTRAINT [旧名]` + `ADD CONSTRAINT [新名]`（名字不同时靠 `Constraint.OriginalName` 让 DROP 用旧名）；
+  - 因为只比列，PK 的索引级属性（clustered/nonclustered 等）不再参与 PK 比对。
+  - 唯一键/外键/检查约束仍按名字比对，未受影响。
 
 ## 新增一种数据库对象类型，要同步改的地方
 
@@ -71,6 +77,7 @@ dotnet OpenDBDiff.CLI\bin\Release\net8.0\OpenDBDiff.CLI.dll -b "<before连接串
 - 项目配置（连接串等）保存在 `%LOCALAPPDATA%\OpenDBDiff\settings.liteDb`，用 **Windows CurrentUser DPAPI** 加密（`Settings/Project.cs` 的 `ProjectDb`）：换用户/换机器无法解密，会打印 unprotect 错误并重建空库。
 - 「比较选项」（`OptionForm`）的勾选值**会持久化**：点「应用」时 `MainForm.SaveOptions()` 把 `IOption.GetValues()` 的扁平 map 写进同一个 LiteDB 的 `options` 集合（`Settings/OptionSettings.cs`），下次启动 `MainForm.RestoreOptions()` 用 `SetValues()` 还原。`SqlOption.GetValues()/SetValues()` 的 key 带段前缀（`Defaults.`/`Ignore.`/`Script.`/`Comparison.`/`Filters.`），**新增选项字段时必须在这两个方法里同步登记**，否则不会被保存。
 - GUI 的「更新所选」「全部更新」按钮**已隐藏**（`MainForm.Designer.cs` 里 `Visible = false`）：本工具不再直接改库，脚本由用户复制/另存后自行执行。底层的 `Updater.cs` 代码仍保留，需要时把 `Visible` 改回 `true` 即可恢复。
+- **「复制脚本」和「另存为」必须一致**：两个按钮都走 `MainForm.GenerateSyncScript()`（按树里勾选的对象重新生成脚本），`RefreshSyncScript()` 负责刷新脚本框。别让「复制脚本」直接复制脚本框里的旧文本 —— 脚本框只在切到脚本页签或比较完成时刷新，勾选变化后内容会过期。
 
 ## CLI 配置
 

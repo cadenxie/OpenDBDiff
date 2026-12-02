@@ -60,6 +60,11 @@ namespace OpenDBDiff.SqlServer.Schema.Model
                     }
                     if (isIncluded)
                     {
+                        /*La default constraint no pertenece a ninguna lista, así que hay que reiniciar su flag
+                         *para que el script se pueda generar varias veces siempre con el mismo resultado*/
+                        if (item.DefaultConstraint != null)
+                            item.DefaultConstraint.ResetWasInsertInDiffList();
+
                         if (item.HasState(ObjectStatus.Drop))
                         {
                             if (item.DefaultConstraint != null)
